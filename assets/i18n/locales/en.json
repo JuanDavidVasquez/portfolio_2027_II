@@ -17,12 +17,14 @@
     },
     "hero": {
       "role": "Software Engineer",
-      "stack": "Tech stack"
+      "stack": "Tech stack",
+      "tagline": "I design and ship APIs, frontends and AI systems that make it to production.",
+      "cta": "See projects"
     },
     "about": {
       "eyebrow": "About me",
       "title": "I build web products end to end",
-      "text": "I'm a Senior Full Stack Software Engineer with 8+ years designing and shipping scalable web applications, from the API to the frontend in production. I've been the technical lead on solutions for Movistar, Claro and Telefónica, and today I build enterprise compliance and applied AI platforms.",
+      "text": "I'm a Senior Full Stack Software Engineer with 8+ years designing and shipping scalable web applications, from the API to the frontend in production. I've been the technical lead on solutions for partners of Movistar, Claro and Telefónica, and today I build enterprise compliance and applied AI platforms.",
       "stats": {
         "years": "years of experience",
         "projects": "projects delivered",
@@ -45,7 +47,7 @@
       "eyebrow": "About me",
       "title": "Hi, I'm Juan David Vásquez",
       "role": "Senior Full Stack Software Engineer · Cloud & AI Solutions",
-      "text": "For more than 8 years I've been designing and shipping scalable web applications, from the API to the frontend in production. I've been the technical lead on enterprise solutions for Movistar, Claro and Telefónica, and today I build enterprise compliance (AML and due diligence) and applied AI platforms.",
+      "text": "For more than 8 years I've been designing and shipping scalable web applications, from the API to the frontend in production. I've been the technical lead on enterprise solutions for partners of Movistar, Claro and Telefónica, and today I build enterprise compliance (AML and due diligence) and applied AI platforms.",
       "location": "Bogotá, Colombia · Remote"
     },
     "skills": {
@@ -87,7 +89,7 @@
           "role": "Full Stack Developer | Tech Lead",
           "period": "May 2021 – Oct 2025 · Bogotá",
           "items": [
-            "Technical leadership on enterprise solutions for Movistar, Claro and Telefónica.",
+            "Technical leadership on enterprise solutions for partners of Movistar, Claro and Telefónica.",
             "Defined the architecture and the key technical decisions on full stack projects from start to finish.",
             "Custom corporate intranets, CRMs, and HR and workforce management systems.",
             "Agile methodologies that cut delivery times by 30%."
@@ -151,6 +153,8 @@
       "company": "Context",
       "year": "Year",
       "stack": "Tech stack",
+      "tagline": "I design and ship APIs, frontends and AI systems that make it to production.",
+      "cta": "See projects",
       "context": "The challenge",
       "solution": "The solution",
       "highlights": "Highlights",
@@ -260,7 +264,14 @@
       "business-verification": "Business verification",
       "agro-assistant": "Agricultural assistant",
       "elections": "Election system",
-      "onelessonperday": "OneLessonPerDay"
+      "onelessonperday": "OneLessonPerDay",
+      "onelessonperday-v1": "OneLessonPerDay v1",
+      "onelessonperday-v2": "OneLessonPerDay v2",
+      "crms": "Internal-management CRMs",
+      "cafeteria-system": "Cafeteria system",
+      "cafeteria-lite": "Mini cafeteria",
+      "intranet": "Corporate intranet",
+      "portfolio": "This portfolio"
     }
   },
   "notFound": {

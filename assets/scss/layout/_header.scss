@@ -11,7 +11,6 @@
   gap: $space-lg;
   padding: $space-md $space-lg $space-lg;
   background: linear-gradient(to bottom, rgba($bg-primary, 0.92) 40%, transparent);
-  font-family: $font-mono;
   font-size: $fs-sm;
   pointer-events: none;
 
@@ -50,18 +49,31 @@
     }
   }
 
-  // Four links plus the language switch don't fit on one row on narrow phones, so the switch wraps below.
+  &__nav a:focus-visible {
+    outline: 2px solid $text-accent;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  // Phones: links spread across the row with the switch at the end; padding gives ~44px tap targets.
+  // Only the narrowest screens (<360px) still wrap the switch below.
   @media (orientation: portrait) {
     flex-wrap: wrap;
-    gap: $space-sm $space-md;
-    padding: $space-md;
-    font-size: $fs-xs;
+    justify-content: space-between;
+    gap: $space-sm;
+    padding: $space-xs $space-md $space-md;
+    font-size: 0.8125rem;
 
     &__nav {
-      gap: $space-md;
+      gap: 0.875rem;
 
       a {
+        padding-block: 0.75rem;
         white-space: nowrap;
+
+        &::after {
+          bottom: 0.5rem;
+        }
       }
     }
   }

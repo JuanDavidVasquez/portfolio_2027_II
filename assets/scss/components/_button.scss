@@ -1,30 +1,47 @@
 @use '../abstracts' as *;
 
+// Primary is a solid accent pill; the accent stays reserved for actions, eyebrows and card links.
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: $space-sm;
-  padding: $space-sm $space-lg;
+  min-height: 44px;
+  padding: 0.7rem 1.6rem;
   border: $border-width solid transparent;
   border-radius: $radius-full;
-  background: $gradient-primary;
+  background: $text-accent;
   color: $bg-primary;
+  font-size: $fs-sm;
   font-weight: $fw-medium;
-  transition: box-shadow $duration-base $ease-out, transform $duration-base $ease-out;
+  transition:
+    background-color $duration-fast $ease-out,
+    border-color $duration-fast $ease-out,
+    transform $duration-fast $ease-out;
 
   &:hover {
-    box-shadow: $shadow-glow;
+    background: #ff8150;
     transform: translateY(-2px);
   }
 
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $text-primary;
+    outline-offset: 3px;
+  }
+
   &--ghost {
-    border-color: $border-color;
-    background: transparent;
+    border-color: rgba($text-primary, 0.2);
+    background: rgba($bg-primary, 0.35);
     color: $text-primary;
+    backdrop-filter: blur(8px);
 
     &:hover {
-      border-color: $text-accent;
-      box-shadow: none;
+      border-color: rgba($text-primary, 0.5);
+      background: rgba($text-primary, 0.06);
     }
   }
 }

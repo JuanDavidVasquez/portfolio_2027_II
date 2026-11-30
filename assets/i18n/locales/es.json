@@ -17,12 +17,14 @@
     },
     "hero": {
       "role": "Software Engineer",
-      "stack": "Tecnologías"
+      "stack": "Tecnologías",
+      "tagline": "Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.",
+      "cta": "Ver proyectos"
     },
     "about": {
       "eyebrow": "Sobre mí",
       "title": "Construyo productos web de punta a punta",
-      "text": "Soy Senior Full Stack Software Engineer con más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. Lideré técnicamente soluciones para Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial e IA aplicada.",
+      "text": "Soy Senior Full Stack Software Engineer con más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. Lideré técnicamente soluciones para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial e IA aplicada.",
       "stats": {
         "years": "años de experiencia",
         "projects": "proyectos entregados",
@@ -45,7 +47,7 @@
       "eyebrow": "Sobre mí",
       "title": "Hola, soy Juan David Vásquez",
       "role": "Senior Full Stack Software Engineer · Cloud & AI Solutions",
-      "text": "Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.",
+      "text": "Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.",
       "location": "Bogotá, Colombia · Remoto"
     },
     "skills": {
@@ -87,7 +89,7 @@
           "role": "Full Stack Developer | Líder Técnico",
           "period": "May 2021 – Oct 2025 · Bogotá",
           "items": [
-            "Liderazgo técnico en soluciones empresariales para Movistar, Claro y Telefónica.",
+            "Liderazgo técnico en soluciones empresariales para aliados de Movistar, Claro y Telefónica.",
             "Definición de la arquitectura y de las decisiones técnicas clave en proyectos full stack de principio a fin.",
             "Intranets corporativas, CRMs y sistemas de RRHH y control de personal a medida.",
             "Metodologías ágiles que redujeron los tiempos de entrega en un 30%."
@@ -151,6 +153,8 @@
       "company": "Contexto",
       "year": "Año",
       "stack": "Tecnologías",
+      "tagline": "Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.",
+      "cta": "Ver proyectos",
       "context": "El reto",
       "solution": "La solución",
       "highlights": "Lo más destacado",
@@ -260,7 +264,14 @@
       "business-verification": "Verificación empresarial",
       "agro-assistant": "Asistente agrícola",
       "elections": "Sistema electoral",
-      "onelessonperday": "OneLessonPerDay"
+      "onelessonperday": "OneLessonPerDay",
+      "onelessonperday-v1": "OneLessonPerDay v1",
+      "onelessonperday-v2": "OneLessonPerDay v2",
+      "crms": "CRMs de gestión interna",
+      "cafeteria-system": "Sistema de cafetería",
+      "cafeteria-lite": "Mini cafetería",
+      "intranet": "Intranet corporativa",
+      "portfolio": "Este portafolio"
     }
   },
   "notFound": {

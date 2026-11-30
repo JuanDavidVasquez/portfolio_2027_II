@@ -1,12 +1,20 @@
 import gsap from 'gsap';
 import { t } from '../../i18n';
 import { reveal } from '../reveal';
-import { categories, type Skill } from '../skills';
+import { categories, projectPage, type ProjectSlug, type Skill } from '../skills';
 import { techGraphic } from '../stack';
 
 // Rendered text keeps its data-i18n key so a later language switch retranslates it in place.
 const translatable = (tag: string, key: string, fallback: string, attrs = '') =>
   `<${tag} data-i18n="${key}"${attrs}>${t(key) ?? fallback}</${tag}>`;
+
+// Case studies link to their page; other work is a plain label.
+function renderProject(slug: ProjectSlug) {
+  const page = projectPage[slug];
+  return page
+    ? translatable('a', `skills.projects.${slug}`, slug, ` href="../projects/${page}/" class="chip skill-card__project"`)
+    : translatable('span', `skills.projects.${slug}`, slug, ' class="chip skill-card__project"');
+}
 
 function renderSkill(skill: Skill) {
   const name = skill.key
@@ -15,9 +23,7 @@ function renderSkill(skill: Skill) {
   const detail = skill.detail ? `<p class="skill-card__detail">${skill.detail}</p>` : '';
   const projects = skill.projects?.length
     ? `<ul class="chips" aria-label="${t('skills.usedIn')}" data-i18n-attr="aria-label:skills.usedIn">
-        ${skill.projects
-          .map((slug) => `<li>${translatable('a', `skills.projects.${slug}`, slug, ` href="../projects/${slug}/" class="chip skill-card__project"`)}</li>`)
-          .join('')}
+        ${skill.projects.map((slug) => `<li>${renderProject(slug)}</li>`).join('')}
       </ul>`
     : '';
 

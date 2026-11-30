@@ -30,43 +30,78 @@ import {
 } from 'simple-icons';
 import type { Tech } from './stack';
 
-export type ProjectSlug = 'business-verification' | 'agro-assistant' | 'elections' | 'onelessonperday';
+// Case studies have their own page under /projects/<slug>/.
+export type CaseStudySlug = 'business-verification' | 'agro-assistant' | 'elections' | 'onelessonperday';
+
+// Everything a skill can point to: case studies, versions of one, and work without a page of its own.
+export type ProjectSlug =
+  | CaseStudySlug
+  | 'onelessonperday-v1'
+  | 'onelessonperday-v2'
+  | 'crms'
+  | 'cafeteria-system'
+  | 'cafeteria-lite'
+  | 'intranet'
+  | 'portfolio';
+
+// Page a chip links to; null renders a plain label. Typed as a Record so a new slug can't ship without a decision.
+export const projectPage: Record<ProjectSlug, CaseStudySlug | null> = {
+  'business-verification': 'business-verification',
+  'agro-assistant': 'agro-assistant',
+  elections: 'elections',
+  onelessonperday: 'onelessonperday',
+  'onelessonperday-v1': 'onelessonperday',
+  'onelessonperday-v2': 'onelessonperday',
+  crms: null,
+  'cafeteria-system': null,
+  'cafeteria-lite': null,
+  intranet: null,
+  portfolio: null,
+};
 
 // `key` points to skills.items.<key> for names that change with the language.
 export type Skill = Tech & { key?: string; detail?: string; projects?: ProjectSlug[] };
 export type SkillCategory = { id: string; skills: Skill[] };
 
-const allProjects: ProjectSlug[] = ['business-verification', 'agro-assistant', 'elections', 'onelessonperday'];
+// Shared groupings: the stack is declared per skill, but these sets repeat across several of them.
+const caseStudies: ProjectSlug[] = ['business-verification', 'agro-assistant', 'elections', 'onelessonperday'];
+const nuxtProjects: ProjectSlug[] = ['business-verification', 'agro-assistant', 'elections', 'onelessonperday-v1'];
+const socketProjects: ProjectSlug[] = ['business-verification', 'elections', 'intranet'];
+const apiProjects: ProjectSlug[] = [...caseStudies, 'cafeteria-system', 'cafeteria-lite', 'intranet'];
+// MySQL backs every project that had no database of its own yet; SQL follows from it.
+const mysqlProjects: ProjectSlug[] = ['business-verification', 'crms', 'cafeteria-system', 'cafeteria-lite', 'intranet'];
+// Served behind NGINX: everything except the static portfolio.
+const nginxProjects: ProjectSlug[] = [...caseStudies, 'crms', 'cafeteria-system', 'cafeteria-lite', 'intranet'];
 
 export const categories: SkillCategory[] = [
   {
     id: 'languages',
     skills: [
-      { label: 'TypeScript', icon: siTypescript, projects: ['business-verification', 'onelessonperday'] },
-      { label: 'JavaScript', icon: siJavascript },
-      { label: 'PHP', icon: siPhp },
-      { label: 'SQL', short: 'sql', projects: ['elections', 'onelessonperday'] },
+      { label: 'TypeScript', icon: siTypescript, projects: ['business-verification', 'onelessonperday', 'intranet'] },
+      { label: 'JavaScript', icon: siJavascript, projects: ['portfolio'] },
+      { label: 'PHP', icon: siPhp, projects: ['cafeteria-system', 'intranet'] },
+      { label: 'SQL', short: 'sql', projects: ['elections', 'onelessonperday', ...mysqlProjects] },
     ],
   },
   {
     id: 'frontend',
     skills: [
-      { label: 'Nuxt', icon: siNuxt, projects: allProjects },
-      { label: 'Vue', icon: siVuedotjs, projects: allProjects },
-      { label: 'React', icon: siReact },
-      { label: 'Next.js', icon: siNextdotjs },
-      { label: 'Angular', icon: siAngular },
+      { label: 'Nuxt', icon: siNuxt, projects: nuxtProjects },
+      { label: 'Vue', icon: siVuedotjs, projects: nuxtProjects },
+      { label: 'React', icon: siReact, projects: ['crms', 'cafeteria-system', 'intranet'] },
+      { label: 'Next.js', icon: siNextdotjs, projects: ['cafeteria-lite'] },
+      { label: 'Angular', icon: siAngular, detail: 'Signals', projects: ['onelessonperday-v2'] },
     ],
   },
   {
     id: 'backend',
     skills: [
-      { label: 'NestJS', icon: siNestjs, projects: allProjects },
-      { label: 'Node.js', icon: siNodedotjs, projects: ['elections'] },
-      { label: 'Laravel', icon: siLaravel },
-      { label: 'REST APIs', key: 'rest', short: 'rest', projects: allProjects },
+      { label: 'NestJS', icon: siNestjs, projects: caseStudies },
+      { label: 'Node.js', icon: siNodedotjs, projects: socketProjects },
+      { label: 'Laravel', icon: siLaravel, projects: ['cafeteria-system', 'intranet'] },
+      { label: 'REST APIs', key: 'rest', short: 'rest', projects: apiProjects },
       { label: 'GraphQL', icon: siGraphql },
-      { label: 'WebSockets', short: 'ws' },
+      { label: 'WebSockets', short: 'ws', projects: socketProjects },
     ],
   },
   {
@@ -74,7 +109,7 @@ export const categories: SkillCategory[] = [
     skills: [
       { label: 'PostgreSQL', icon: siPostgresql, projects: ['elections', 'onelessonperday'] },
       { label: 'MongoDB', icon: siMongodb, projects: ['agro-assistant', 'onelessonperday'] },
-      { label: 'MySQL', icon: siMysql },
+      { label: 'MySQL', icon: siMysql, projects: mysqlProjects },
       { label: 'MariaDB', icon: siMariadb },
     ],
   },
@@ -82,9 +117,9 @@ export const categories: SkillCategory[] = [
     id: 'cloud',
     skills: [
       { label: 'AWS', short: 'aws', detail: 'EC2 · RDS · S3 · Textract', projects: ['business-verification', 'elections'] },
-      { label: 'Docker', icon: siDocker, projects: ['elections'] },
+      { label: 'Docker', icon: siDocker, projects: ['elections', 'onelessonperday-v2'] },
       { label: 'Docker Compose', icon: siDocker },
-      { label: 'NGINX', icon: siNginx },
+      { label: 'NGINX', icon: siNginx, projects: nginxProjects },
       { label: 'GitHub Actions', icon: siGithubactions },
     ],
   },

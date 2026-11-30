@@ -113,7 +113,8 @@
     white-space: normal;
     transition: border-color $duration-fast $ease-out, color $duration-fast $ease-out;
 
-    &:hover {
+    // Only linked case studies react to hover; plain labels stay still.
+    &:is(a):hover {
       border-color: $text-accent;
       color: $text-primary;
     }
