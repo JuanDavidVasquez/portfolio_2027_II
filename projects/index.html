@@ -9,6 +9,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="../assets/scss/main.scss">
+    <!-- Animated pieces start hidden only while JS is expected; if the app never boots the plain grid shows. -->
+    <script>
+        document.documentElement.classList.add('js');
+        setTimeout(function () { if (!window.__appReady) document.documentElement.classList.remove('js'); }, 4000);
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -25,17 +30,110 @@
     </header>
 
     <div data-barba="wrapper">
-    <main data-barba="container" data-barba-namespace="projects" data-i18n-title="projects.meta.title" class="projects-page">
-        <section class="projects-page__intro">
-            <span class="eyebrow" data-i18n="projects.intro.eyebrow">Proyectos</span>
-            <h1 data-i18n="projects.intro.title">Casos de estudio</h1>
-            <p class="projects-page__lead" data-i18n="projects.intro.text">Una selección de productos que diseñé y construí, desde la API hasta la interfaz en producción: cumplimiento empresarial, IA aplicada, datos en tiempo real e impacto social.</p>
+    <main data-barba="container" data-barba-namespace="projects" data-i18n-title="projects.meta.title" class="projects-page" data-view="carousel">
+        <button type="button" class="view-toggle" aria-pressed="false" aria-label="Ver en cuadrícula" data-i18n-attr="aria-label:projects.showcase.grid">
+            <svg class="view-toggle__grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+            <svg class="view-toggle__slides" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="2"/><path d="M7 19h10"/></svg>
+            <span class="view-toggle__label view-toggle__label--grid" data-i18n="projects.showcase.grid">Ver en cuadrícula</span>
+            <span class="view-toggle__label view-toggle__label--slides" data-i18n="projects.showcase.slides">Ver en carrusel</span>
+        </button>
+
+        <section class="showcase" aria-roledescription="carousel" aria-label="Proyectos destacados" data-i18n-attr="aria-label:projects.showcase.label">
+            <div class="showcase__media" aria-hidden="true">
+                <div class="showcase__bg showcase__bg--default is-active"><span class="showcase__ghost">AML</span><video muted loop playsinline preload="none" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_042705_33276241-8c58-4a03-b4e8-765d6c616afd.mp4"></video></div>
+                <div class="showcase__bg showcase__bg--default showcase__bg--alt"><span class="showcase__ghost">RAG</span><video muted loop playsinline preload="none" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_204103_f607742e-09da-4cf5-bb06-4e67b0a531de.mp4"></video></div>
+                <div class="showcase__bg showcase__bg--default showcase__bg--alt"><span class="showcase__ghost">SVG</span><video muted loop playsinline preload="none" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_135039_b04d00db-6ee2-4e2a-a7f5-b2dfd3d24fd2.mp4"></video></div>
+                <div class="showcase__bg">
+                    <img src="../assets/img/projects/onelessonperday/home.png" alt="" decoding="async">
+                    <img src="../assets/img/projects/onelessonperday/banner.png" alt="" decoding="async">
+                </div>
+            </div>
+
+            <ul class="showcase__slides">
+                <li class="showcase__slide is-active" aria-roledescription="slide" aria-label="01 / 04">
+                    <span class="eyebrow" data-part data-i18n="projects.items.business-verification.type">Cumplimiento empresarial · B2B</span>
+                    <h2 class="showcase__title" data-part data-i18n="projects.items.business-verification.title">Plataforma de verificación empresarial</h2>
+                    <p class="showcase__tagline" data-part data-i18n="projects.items.business-verification.tagline">Onboarding documental, revisión AML y due diligence por niveles para empresas en más de 50 países.</p>
+                    <dl class="showcase__meta" data-part>
+                        <div><dt data-i18n="projects.labels.role">Rol</dt><dd data-i18n="projects.items.business-verification.role">Full Stack Developer</dd></div>
+                        <div><dt data-i18n="projects.labels.company">Contexto</dt><dd data-i18n="projects.items.business-verification.company">Kubo SAS</dd></div>
+                        <div><dt data-i18n="projects.labels.year">Año</dt><dd data-i18n="projects.items.business-verification.year">2025</dd></div>
+                    </dl>
+                    <div class="showcase__actions" data-part>
+                        <a href="./business-verification/" class="button"><span data-i18n="projects.labels.view">Ver caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <ul class="chips"><li class="chip">NestJS</li><li class="chip">Nuxt</li><li class="chip">TypeScript</li><li class="chip">AWS</li></ul>
+                    </div>
+                </li>
+                <li class="showcase__slide" aria-roledescription="slide" aria-label="02 / 04">
+                    <span class="eyebrow" data-part data-i18n="projects.items.agro-assistant.type">IA aplicada · Agro</span>
+                    <h2 class="showcase__title" data-part data-i18n="projects.items.agro-assistant.title">Asistente agrícola con IA</h2>
+                    <p class="showcase__tagline" data-part data-i18n="projects.items.agro-assistant.tagline">Respuestas basadas en documentación técnica y diagnóstico de plagas y enfermedades a partir de una imagen.</p>
+                    <dl class="showcase__meta" data-part>
+                        <div><dt data-i18n="projects.labels.role">Rol</dt><dd data-i18n="projects.items.agro-assistant.role">Full Stack Developer</dd></div>
+                        <div><dt data-i18n="projects.labels.company">Contexto</dt><dd data-i18n="projects.items.agro-assistant.company">Kubo SAS</dd></div>
+                        <div><dt data-i18n="projects.labels.year">Año</dt><dd data-i18n="projects.items.agro-assistant.year">2025</dd></div>
+                    </dl>
+                    <div class="showcase__actions" data-part>
+                        <a href="./agro-assistant/" class="button"><span data-i18n="projects.labels.view">Ver caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <ul class="chips"><li class="chip">Gemini</li><li class="chip">RAG</li><li class="chip">NestJS</li><li class="chip">Nuxt</li></ul>
+                    </div>
+                </li>
+                <li class="showcase__slide" aria-roledescription="slide" aria-label="03 / 04">
+                    <span class="eyebrow" data-part data-i18n="projects.items.elections.type">Tiempo real · Elecciones</span>
+                    <h2 class="showcase__title" data-part data-i18n="projects.items.elections.title">Sistema electoral en tiempo real</h2>
+                    <p class="showcase__tagline" data-part data-i18n="projects.items.elections.tagline">Resultados en vivo sobre un mapa interactivo por municipio y OCR para generar resoluciones en PDF.</p>
+                    <dl class="showcase__meta" data-part>
+                        <div><dt data-i18n="projects.labels.role">Rol</dt><dd data-i18n="projects.items.elections.role">Full Stack Developer</dd></div>
+                        <div><dt data-i18n="projects.labels.company">Contexto</dt><dd data-i18n="projects.items.elections.company">Kubo SAS</dd></div>
+                        <div><dt data-i18n="projects.labels.year">Año</dt><dd data-i18n="projects.items.elections.year">2025</dd></div>
+                    </dl>
+                    <div class="showcase__actions" data-part>
+                        <a href="./elections/" class="button"><span data-i18n="projects.labels.view">Ver caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <ul class="chips"><li class="chip">AWS Textract</li><li class="chip">SVG</li><li class="chip">NestJS</li><li class="chip">Nuxt</li></ul>
+                    </div>
+                </li>
+                <li class="showcase__slide" aria-roledescription="slide" aria-label="04 / 04">
+                    <span class="eyebrow" data-part data-i18n="projects.items.onelessonperday.type">Impacto social · Proyecto propio</span>
+                    <h2 class="showcase__title" data-part data-i18n="projects.items.onelessonperday.title">OneLessonPerDay</h2>
+                    <p class="showcase__tagline" data-part data-i18n="projects.items.onelessonperday.tagline">Plataforma que conecta refugios de animales con adoptantes y centraliza la gestión de los refugios.</p>
+                    <dl class="showcase__meta" data-part>
+                        <div><dt data-i18n="projects.labels.role">Rol</dt><dd data-i18n="projects.items.onelessonperday.role">Cofundador y único desarrollador</dd></div>
+                        <div><dt data-i18n="projects.labels.company">Contexto</dt><dd data-i18n="projects.items.onelessonperday.company">Proyecto propio</dd></div>
+                        <div><dt data-i18n="projects.labels.year">Año</dt><dd data-i18n="projects.items.onelessonperday.year">En curso</dd></div>
+                    </dl>
+                    <div class="showcase__actions" data-part>
+                        <a href="./onelessonperday/" class="button"><span data-i18n="projects.labels.view">Ver caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <ul class="chips"><li class="chip">TypeScript</li><li class="chip">Full stack</li></ul>
+                    </div>
+                </li>
+            </ul>
+
+            <nav class="showcase__rail" aria-label="Proyectos destacados" data-i18n-attr="aria-label:projects.showcase.label">
+                <button type="button" class="showcase__arrow" data-prev aria-label="Proyecto anterior" data-i18n-attr="aria-label:projects.showcase.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                <ol class="showcase__dots">
+                    <li><button type="button" class="showcase__dot is-active" data-goto="0" aria-label="Plataforma de verificación empresarial" data-i18n-attr="aria-label:projects.items.business-verification.title" aria-current="true"><span>01</span></button></li>
+                    <li><button type="button" class="showcase__dot" data-goto="1" aria-label="Asistente agrícola con IA" data-i18n-attr="aria-label:projects.items.agro-assistant.title"><span>02</span></button></li>
+                    <li><button type="button" class="showcase__dot" data-goto="2" aria-label="Sistema electoral en tiempo real" data-i18n-attr="aria-label:projects.items.elections.title"><span>03</span></button></li>
+                    <li><button type="button" class="showcase__dot" data-goto="3" aria-label="OneLessonPerDay" data-i18n-attr="aria-label:projects.items.onelessonperday.title"><span>04</span></button></li>
+                </ol>
+                <button type="button" class="showcase__arrow" data-next aria-label="Proyecto siguiente" data-i18n-attr="aria-label:projects.showcase.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </nav>
+
+            <p class="showcase__counter" aria-hidden="true"><span class="showcase__current">01</span><span class="showcase__total">/ 04</span></p>
+            <p class="showcase__hint" data-i18n="projects.showcase.hint">Rueda o ↑ ↓ para navegar</p>
         </section>
 
-        <ul class="project-grid">
-            <li class="project-card" data-reveal>
+        <section class="projects-index">
+            <div class="projects-index__intro">
+                <span class="eyebrow" data-i18n="projects.intro.eyebrow">Proyectos</span>
+                <h1 data-i18n="projects.intro.title">Casos de estudio</h1>
+                <p class="projects-index__lead" data-i18n="projects.intro.text">Una selección de productos que diseñé y construí, desde la API hasta la interfaz en producción: cumplimiento empresarial, IA aplicada, datos en tiempo real e impacto social.</p>
+            </div>
+
+            <ul class="project-grid">
+            <li class="project-card">
                 <a href="./business-verification/" class="project-card__link">
-                    <div class="project-cover" aria-hidden="true"><span>AML</span></div>
+                    <div class="project-cover" aria-hidden="true"><span>AML</span><video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_042705_33276241-8c58-4a03-b4e8-765d6c616afd.mp4#t=1" muted loop playsinline preload="metadata"></video></div>
                     <div class="project-card__body">
                         <span class="eyebrow" data-i18n="projects.items.business-verification.type">Cumplimiento empresarial · B2B</span>
                         <h2 data-i18n="projects.items.business-verification.title">Plataforma de verificación empresarial</h2>
@@ -50,9 +148,9 @@
                     </div>
                 </a>
             </li>
-            <li class="project-card" data-reveal>
+            <li class="project-card">
                 <a href="./agro-assistant/" class="project-card__link">
-                    <div class="project-cover project-cover--alt" aria-hidden="true"><span>RAG</span></div>
+                    <div class="project-cover project-cover--alt" aria-hidden="true"><span>RAG</span><video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_204103_f607742e-09da-4cf5-bb06-4e67b0a531de.mp4#t=1" muted loop playsinline preload="metadata"></video></div>
                     <div class="project-card__body">
                         <span class="eyebrow" data-i18n="projects.items.agro-assistant.type">IA aplicada · Agro</span>
                         <h2 data-i18n="projects.items.agro-assistant.title">Asistente agrícola con IA</h2>
@@ -67,9 +165,9 @@
                     </div>
                 </a>
             </li>
-            <li class="project-card" data-reveal>
+            <li class="project-card">
                 <a href="./elections/" class="project-card__link">
-                    <div class="project-cover project-cover--alt" aria-hidden="true"><span>SVG</span></div>
+                    <div class="project-cover project-cover--alt" aria-hidden="true"><span>SVG</span><video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_135039_b04d00db-6ee2-4e2a-a7f5-b2dfd3d24fd2.mp4#t=1" muted loop playsinline preload="metadata"></video></div>
                     <div class="project-card__body">
                         <span class="eyebrow" data-i18n="projects.items.elections.type">Tiempo real · Elecciones</span>
                         <h2 data-i18n="projects.items.elections.title">Sistema electoral en tiempo real</h2>
@@ -84,9 +182,9 @@
                     </div>
                 </a>
             </li>
-            <li class="project-card" data-reveal>
+            <li class="project-card">
                 <a href="./onelessonperday/" class="project-card__link">
-                    <div class="project-cover" aria-hidden="true"><span>OLPD</span></div>
+                    <div class="project-cover" aria-hidden="true"><img src="../assets/img/projects/onelessonperday/home.png" alt="" loading="lazy" decoding="async"></div>
                     <div class="project-card__body">
                         <span class="eyebrow" data-i18n="projects.items.onelessonperday.type">Impacto social · Proyecto propio</span>
                         <h2 data-i18n="projects.items.onelessonperday.title">OneLessonPerDay</h2>
@@ -99,7 +197,8 @@
                     </div>
                 </a>
             </li>
-        </ul>
+            </ul>
+        </section>
     </main>
     </div>
 

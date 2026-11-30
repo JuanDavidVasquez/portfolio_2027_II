@@ -153,8 +153,6 @@
       "company": "Contexto",
       "year": "Año",
       "stack": "Tecnologías",
-      "tagline": "Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.",
-      "cta": "Ver proyectos",
       "context": "El reto",
       "solution": "La solución",
       "highlights": "Lo más destacado",
@@ -170,7 +168,7 @@
         "title": "Plataforma de verificación empresarial",
         "tagline": "Onboarding documental, revisión AML y due diligence por niveles para empresas en más de 50 países.",
         "role": "Full Stack Developer",
-        "company": "Kubo SAS",
+        "company": "Cliente bajo NDA",
         "year": "2025",
         "context": "Las empresas que trabajan con socios internacionales necesitan saber con quién están tratando. Verificar documentos, listas de riesgo y antecedentes a mano es lento, poco consistente y difícil de auditar.",
         "solution": "Desarrollé la API y el frontend de una plataforma B2B que guía a cada empresa por un onboarding documental, centraliza la revisión AML y aplica distintos niveles de due diligence según el riesgo, con un Trust Score que resume el resultado.",
@@ -188,7 +186,7 @@
         "title": "Asistente agrícola con IA",
         "tagline": "Respuestas basadas en documentación técnica y diagnóstico de plagas y enfermedades a partir de una imagen.",
         "role": "Full Stack Developer",
-        "company": "Kubo SAS",
+        "company": "Cliente bajo NDA",
         "year": "2025",
         "context": "Los productores necesitan respuestas rápidas sobre cultivos, plagas y enfermedades, pero la información confiable suele estar repartida en documentos técnicos difíciles de consultar en campo.",
         "solution": "Construí un asistente con arquitectura RAG sobre Gemini File Search que responde a partir de la documentación cargada, y un módulo que analiza imágenes del cultivo para sugerir un diagnóstico.",
@@ -205,7 +203,7 @@
         "title": "Sistema electoral en tiempo real",
         "tagline": "Resultados en vivo sobre un mapa interactivo por municipio y OCR para generar resoluciones en PDF.",
         "role": "Full Stack Developer",
-        "company": "Kubo SAS",
+        "company": "Cliente bajo NDA",
         "year": "2025",
         "context": "En una jornada electoral los resultados llegan de muchos municipios a la vez, y los documentos escaneados deben convertirse en resoluciones oficiales sin errores de transcripción.",
         "solution": "Desarrollé un sistema que muestra los resultados en tiempo real sobre un mapa SVG interactivo por municipio, y un flujo de OCR con AWS Textract que extrae los datos de los documentos y genera las resoluciones en PDF.",
@@ -235,6 +233,15 @@
         ],
         "result": "Los refugios trabajan desde un solo lugar y los adoptantes encuentran animales cerca de ellos."
       }
+    },
+    "showcase": {
+      "label": "Proyectos destacados",
+      "hint": "Rueda o ↑ ↓ para navegar",
+      "grid": "Ver en cuadrícula",
+      "slides": "Ver en carrusel",
+      "prev": "Proyecto anterior",
+      "next": "Proyecto siguiente",
+      "goto": "Ir al proyecto"
     }
   },
   "skills": {

@@ -12,6 +12,8 @@ import { initProjects } from './views/projects';
 import { initSkills } from './views/skills';
 
 gsap.registerPlugin(ScrollTrigger);
+// Pages entered through Barba never ran their inline head script, so the flag is set here too.
+document.documentElement.classList.add('js');
 // Mobile address bars resize the viewport while scrolling; refreshing on that makes pinned sections jump.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
