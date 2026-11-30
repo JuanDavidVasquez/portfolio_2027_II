@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
+import { seo } from './seo.config';
 
 export default defineConfig({
+  plugins: [seo()],
   build: {
     rolldownOptions: {
       input: {
