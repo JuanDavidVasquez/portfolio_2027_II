@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 85% 20%, rgba(255,107,53,.18), transparent 45%), #0f0f12;
+    color: #f4f1ec; font-family: Inter, sans-serif;
+    display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+    padding: 0 0 0 80px; position: relative;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; color: #ff6b35; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 92px; line-height: 1; margin: 22px 0 18px; }
+  .role { font-size: 34px; font-weight: 500; color: #ff6b35; }
+  .tag { font-size: 26px; line-height: 1.4; color: #b9b5ae; margin-top: 28px; max-width: 560px; }
+  .url { position: absolute; left: 80px; bottom: 44px; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #77736d; }
+  .scene { height: 630px; display: flex; align-items: center; justify-content: center; }
+  .scene img { max-width: 520px; max-height: 520px; object-fit: contain; }
+  .bar { position: absolute; left: 0; top: 0; width: 10px; height: 100%; background: #ff6b35; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div>
+    <div class="mono">Portfolio · Bogotá, CO</div>
+    <h1>Juan David<br>Vásquez</h1>
+    <div class="role">Senior Full Stack Software Engineer</div>
+    <p class="tag">APIs, frontends y sistemas de IA que llegan a producción.</p>
+  </div>
+  <div class="scene"><img src="../../assets/img/hero/pcs.png" alt=""></div>
+  <div class="url">juandavidvasquez.github.io/portfolio_2027_II</div>
+</body>
+</html>
