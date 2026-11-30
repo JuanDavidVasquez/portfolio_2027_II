@@ -1,39 +1,16 @@
 @use '../abstracts' as *;
 
+// Night-room light shared with the home hero: deep blue haze with a warm lamp spill.
+$night-glow: radial-gradient(ellipse 60% 70% at 72% 40%, rgba(40, 70, 190, 0.32), transparent 70%),
+  radial-gradient(ellipse 35% 40% at 88% 75%, rgba(255, 140, 60, 0.1), transparent 70%);
+
 .about-page {
-  @include container;
-  padding-block: $space-2xl;
+  padding-bottom: $space-2xl;
+  // Full-bleed glows reach past the container; clip (unlike hidden) keeps the sticky experience cards working.
+  overflow-x: clip;
 
-  &__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: $space-md;
-    min-height: 70vh;
-    min-height: 70svh;
-    justify-content: center;
-
-    // Hidden until GSAP animates them in, to avoid a flash before the JS loads.
-    > * {
-      visibility: hidden;
-    }
-  }
-
-  &__role {
-    color: $text-primary;
-    font-family: $font-mono;
-    font-size: $fs-base;
-  }
-
-  &__lead {
-    max-width: 62ch;
-    font-size: $fs-lg;
-    line-height: $lh-loose;
-  }
-
-  &__location {
-    font-family: $font-mono;
-    font-size: $fs-sm;
+  > section {
+    @include container;
   }
 
   &__section {
@@ -64,66 +41,23 @@
     padding: $space-lg;
     border: $border;
     border-radius: $radius-lg;
-    background: $bg-secondary;
-    transition: border-color $duration-base $ease-out;
+    background: linear-gradient(160deg, rgba(40, 70, 190, 0.12), transparent 60%), $bg-secondary;
+    transition: border-color $duration-base $ease-out, translate $duration-base $ease-out;
 
     &:hover {
       border-color: $text-accent;
+      translate: 0 -4px;
     }
 
     h3 {
       font-size: $fs-lg;
-    }
-  }
-
-  &__timeline {
-    display: flex;
-    flex-direction: column;
-    gap: $space-lg;
-    padding-left: $space-lg;
-    border-left: $border;
-  }
-
-  &__job {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: $space-sm;
-
-    // Dot sitting on the timeline line.
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0.55em;
-      left: calc(-#{$space-lg} - 5px);
-      width: 9px;
-      height: 9px;
-      border-radius: $radius-full;
-      background: $text-accent;
-    }
-
-    h3 {
-      font-size: $fs-lg;
-    }
-
-    ul {
-      display: flex;
-      flex-direction: column;
-      gap: $space-xs;
-      color: $text-secondary;
-      list-style: disc;
-      padding-left: $space-md;
     }
   }
 
   &__period {
+    color: $text-secondary;
     font-family: $font-mono;
     font-size: $fs-sm;
-  }
-
-  &__beyond p {
-    max-width: 70ch;
-    line-height: $lh-loose;
   }
 
   &__columns {
@@ -154,13 +88,303 @@
     }
   }
 
+  // Closes on the same night light the page opens with.
   &__contact {
+    position: relative;
     align-items: flex-start;
+    padding-block: $space-2xl;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 -50vw;
+      z-index: -1;
+      background: radial-gradient(ellipse 40% 80% at 30% 60%, rgba(40, 70, 190, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    h2 {
+      font-size: $fs-3xl;
+    }
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
     gap: $space-md;
+  }
+}
+
+// ---------------------------------------------------------------- Intro
+.about-hero {
+  position: relative;
+  display: grid;
+  gap: $space-xl;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 6rem $space-xl;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 -50vw;
+    z-index: -1;
+    background: $night-glow;
+    pointer-events: none;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+
+    h1 {
+      font-size: clamp(2.75rem, 5.6vw, 5rem);
+      letter-spacing: -0.035em;
+    }
+  }
+
+  // Hidden until GSAP animates them in, to avoid a flash before the JS loads.
+  :root.js &__text > *,
+  :root.js &__portrait {
+    visibility: hidden;
+  }
+
+  &__role {
+    color: $text-primary;
+    font-family: $font-mono;
+    font-size: $fs-sm;
+  }
+
+  &__lead {
+    max-width: 52ch;
+    color: $text-secondary;
+    font-size: clamp($fs-base, 1.4vw, $fs-lg);
+    line-height: $lh-loose;
+  }
+
+  &__location {
+    color: $text-secondary;
+    font-family: $font-mono;
+    font-size: $fs-sm;
+  }
+
+  // The portrait already fades to transparent at its edges; the halo behind it is the screen glow.
+  // On phones the portrait leads, small, so the name still lands in the first screen.
+  &__portrait {
+    position: relative;
+    order: -1;
+    justify-self: start;
+    width: min(55%, 240px);
+    margin: 0 0 (-$space-lg);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 8% -12% 0;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgba(60, 100, 255, 0.35), rgba(60, 100, 255, 0.08) 60%, transparent);
+      filter: blur(20px);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      scale: 1.08;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-lg;
+
+    @include respond(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @include respond(lg) {
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: $space-xl;
+
+    &__portrait {
+      order: 0;
+      justify-self: center;
+      width: min(100%, 440px);
+      margin: 0;
+    }
+
+    &__stats {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Manifesto
+.manifesto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-lg;
+  padding-block: $space-2xl;
+  text-align: center;
+
+  &__text {
+    max-width: 22em;
+    color: $text-primary;
+    font-family: $font-heading;
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  &__word.is-hl {
+    color: $text-accent;
+    font-style: italic;
+  }
+}
+
+// ---------------------------------------------------------------- Experience: sticky stacking cards
+.xp {
+  padding-top: $space-xl;
+  border-top: $border;
+
+  &__title {
+    margin-bottom: $space-md;
+  }
+
+  &__slot {
+    position: sticky;
+    top: 0;
+    height: 85vh;
+    height: 85svh;
+    padding-top: clamp(5rem, 12vh, 7rem);
+  }
+
+  &__card {
+    position: relative;
+    top: calc(var(--i) * 28px);
+    display: grid;
+    gap: $space-lg;
+    min-height: min(30rem, 62svh);
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: clamp(24px, 3vw, 40px);
+    background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(40, 70, 190, 0.28), transparent 65%),
+      linear-gradient(180deg, #16161d, #101015);
+    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    transform-origin: top center;
+    will-change: transform;
+
+    @include respond(md) {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+
+  // Giant outlined years behind the content: the period reads at a glance and fills short cards.
+  &__years {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: -0.12em;
+    color: transparent;
+    font-family: $font-heading;
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__index {
+    color: $text-accent;
+    font-family: $font-mono;
+    font-size: $fs-sm;
+    letter-spacing: 0.08em;
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    h3 {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+      margin-top: $space-md;
+      color: $text-secondary;
+      line-height: $lh-base;
+    }
+
+    li {
+      position: relative;
+      padding-left: $space-lg;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0.7em;
+        left: 0;
+        width: 0.9rem;
+        height: 1px;
+        background: $text-accent;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Beyond code
+.beyond {
+  display: grid;
+  gap: $space-xl;
+  align-items: center;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-lg;
+
+    p {
+      max-width: 60ch;
+      color: $text-secondary;
+      line-height: $lh-loose;
+    }
+  }
+
+  &__media {
+    display: block;
+    overflow: hidden;
+    border: $border;
+    border-radius: $radius-lg;
+    aspect-ratio: 16 / 10;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 0.7s $ease-out;
+    }
+
+    &:hover img {
+      scale: 1.05;
+    }
+  }
+
+  @include respond(lg) {
+    grid-template-columns: 1fr 1fr;
   }
 }

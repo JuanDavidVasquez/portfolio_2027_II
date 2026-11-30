@@ -16,7 +16,7 @@
       "title": "Juan Vasquez · Software Engineer"
     },
     "hero": {
-      "role": "Software Engineer",
+      "role": "Senior Full Stack Engineer",
       "stack": "Tech stack",
       "tagline": "I design and ship APIs, frontends and AI systems that make it to production.",
       "cta": "See projects"
@@ -48,7 +48,12 @@
       "title": "Hi, I'm Juan David Vásquez",
       "role": "Senior Full Stack Software Engineer · Cloud & AI Solutions",
       "text": "For more than 8 years I've been designing and shipping scalable web applications, from the API to the frontend in production. I've been the technical lead on enterprise solutions for partners of Movistar, Claro and Telefónica, and today I build enterprise compliance (AML and due diligence) and applied AI platforms.",
-      "location": "Bogotá, Colombia · Remote"
+      "location": "Bogotá, Colombia · Remote",
+      "photoAlt": "Illustrated portrait of Juan David Vásquez"
+    },
+    "manifesto": {
+      "eyebrow": "How I work",
+      "text": "Good software isn't the one that shines in a demo, it's the one that *survives production*: it scales, it stays maintainable and it *solves a real problem* for the people who use it."
     },
     "skills": {
       "title": "What I specialize in",
@@ -114,7 +119,8 @@
     },
     "beyond": {
       "title": "Beyond code",
-      "text": "I'm the co-founder and sole developer of OneLessonPerDay, a social impact platform that connects animal shelters with adopters. It centralizes shelter management: the adoption process, vet appointments, deworming alerts and an interactive map of Colombia by department and municipality."
+      "text": "I'm the co-founder and sole developer of OneLessonPerDay, a social impact platform that connects animal shelters with adopters. It centralizes shelter management: the adoption process, vet appointments, deworming alerts and an interactive map of Colombia by department and municipality.",
+      "cta": "See the project"
     },
     "education": {
       "title": "Education",

@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import { markReady } from './ready';
-import { stack, techGraphic } from './stack';
 
 const directions = {
   right: { x: '60vw' },
@@ -9,19 +8,10 @@ const directions = {
   bottom: { y: '70vh' },
 };
 
-function renderStack(list: HTMLElement) {
-  list.innerHTML = stack
-    .map((tech) => `<li class="hero__tech">${techGraphic(tech, 'hero__aws')}<span>${tech.label}</span></li>`)
-    .join('');
-}
-
 // Scoped to the Barba container: during a transition the outgoing page is still in the DOM.
 export function initHero(root: ParentNode = document) {
   const hero = root.querySelector<HTMLElement>('.hero');
   if (!hero) return;
-
-  const list = hero.querySelector<HTMLElement>('.hero__stack');
-  if (list) renderStack(list);
 
   const content = hero.querySelector<HTMLElement>('.hero__content');
   // Title and description move as one block so they stay together while scaling.
@@ -29,12 +19,14 @@ export function initHero(root: ParentNode = document) {
   if (!content || !title) return;
 
   const items = gsap.utils.toArray<HTMLElement>('.hero__item', hero);
-  const techs = hero.querySelectorAll<HTMLElement>('.hero__tech');
+  const dim = hero.querySelector<HTMLElement>('.hero__dim');
+  const glows = gsap.utils.toArray<HTMLElement>('.hero__glow', hero);
   const outro = hero.querySelectorAll<HTMLElement>('.hero__tagline, .hero__actions');
 
   // Reduced motion: the finished scene, no pin and no scrubbing.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.set([title, ...items, ...techs, ...outro], { autoAlpha: 1 });
+    gsap.set([title, ...items, ...glows, ...outro], { autoAlpha: 1 });
+    if (dim) gsap.set(dim, { opacity: 0 });
     markReady();
     return;
   }
@@ -92,7 +84,14 @@ export function initHero(root: ParentNode = document) {
     tl.from(item, { ...directions[from], autoAlpha: 0 }, i * 0.3);
   });
 
-  tl.from(techs, { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.1 });
+  // Lights on: the room brightens while the desk is set, and each screen flickers on as it lands
+  // (monitor is item 0, laptop item 2; each item takes 1s to arrive).
+  if (dim) tl.to(dim, { opacity: 0, duration: items.length * 0.3, ease: 'power1.inOut' }, 0.4);
+  gsap.set(glows, { autoAlpha: 0 });
+  glows.forEach((glow, i) => {
+    tl.to(glow, { keyframes: { autoAlpha: [0.9, 0.35, 1], easeEach: 'none' }, duration: 0.5 }, 1 + i * 0.6);
+  });
+
   // The pitch arrives last, once the desk is set and the title has settled beside it.
   tl.from(outro, { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.15 }, '-=0.6');
 

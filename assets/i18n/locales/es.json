@@ -16,7 +16,7 @@
       "title": "Juan Vasquez · Software Engineer"
     },
     "hero": {
-      "role": "Software Engineer",
+      "role": "Senior Full Stack Engineer",
       "stack": "Tecnologías",
       "tagline": "Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.",
       "cta": "Ver proyectos"
@@ -48,7 +48,12 @@
       "title": "Hola, soy Juan David Vásquez",
       "role": "Senior Full Stack Software Engineer · Cloud & AI Solutions",
       "text": "Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.",
-      "location": "Bogotá, Colombia · Remoto"
+      "location": "Bogotá, Colombia · Remoto",
+      "photoAlt": "Retrato ilustrado de Juan David Vásquez"
+    },
+    "manifesto": {
+      "eyebrow": "Cómo trabajo",
+      "text": "El buen software no es el que luce en una demo, sino el que *sobrevive a producción*: el que escala, se mantiene y *resuelve un problema real* para quien lo usa."
     },
     "skills": {
       "title": "En qué me especializo",
@@ -114,7 +119,8 @@
     },
     "beyond": {
       "title": "Más allá del código",
-      "text": "Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio."
+      "text": "Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio.",
+      "cta": "Ver el proyecto"
     },
     "education": {
       "title": "Formación",
