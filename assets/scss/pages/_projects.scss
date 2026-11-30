@@ -1,23 +1,537 @@
 @use '../abstracts' as *;
 
+// ==========================================================
+// Projects page: a full-screen carousel (wheel, swipe, keys) and a grid view, swapped by .view-toggle.
+// Without JS (:root lacks .js) only the grid shows, since the carousel can't be driven.
+// ==========================================================
+
+// The carousel owns the viewport, so the page itself must not scroll while it is shown.
+:root.is-locked,
+:root.is-locked body {
+  height: 100%;
+  overflow: hidden;
+}
+
+:root.is-locked .site-footer {
+  display: none;
+}
+
 .projects-page {
+  &[data-view='carousel'] .projects-index,
+  &[data-view='grid'] .showcase {
+    display: none;
+  }
+}
+
+:root:not(.js) {
+  .showcase,
+  .view-toggle {
+    display: none;
+  }
+
+  .projects-index {
+    display: block;
+  }
+}
+
+// ----------------------------------------------------------
+// View toggle: top-left on desktop (the header sits right), a round button bottom-right on phones.
+// ----------------------------------------------------------
+.view-toggle {
+  position: fixed;
+  top: 14px;
+  left: $space-lg;
+  z-index: $z-header + 1;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  min-height: 44px;
+  padding: 0 1.1rem 0 0.9rem;
+  border: 1px solid rgba($text-primary, 0.18);
+  border-radius: $radius-full;
+  background: rgba($bg-primary, 0.55);
+  backdrop-filter: blur(12px);
+  color: $text-primary;
+  font-size: $fs-sm;
+  cursor: pointer;
+  transition: border-color $duration-fast $ease-out, background-color $duration-fast $ease-out;
+
+  &:hover {
+    border-color: rgba($text-primary, 0.45);
+    background: rgba($text-primary, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $text-accent;
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  // Shows what the button switches *to*.
+  &__slides,
+  &__label--slides,
+  &[aria-pressed='true'] &__grid,
+  &[aria-pressed='true'] &__label--grid {
+    display: none;
+  }
+
+  &[aria-pressed='true'] &__slides,
+  &[aria-pressed='true'] &__label--slides {
+    display: inline;
+  }
+
+  @media (max-width: #{$bp-md - 1px}) {
+    top: auto;
+    right: $space-md;
+    bottom: max($space-md, env(safe-area-inset-bottom));
+    left: auto;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+
+    &__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+// ----------------------------------------------------------
+// Carousel
+// ----------------------------------------------------------
+.showcase {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  // Vertical swipes drive the carousel instead of panning the page.
+  touch-action: none;
+
+  // Own stacking context: the z-index GSAP sets on the layers must stay below the scrims.
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    background: $bg-primary;
+
+    &.is-active {
+      visibility: visible;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 70% 30%;
+      // Screenshots are bright, busy UI: dimmed they read as atmosphere behind the copy, not as competing text.
+      filter: brightness(0.62) saturate(0.9);
+
+      // Extra images of a project crossfade over the first one, driven by JS.
+      & + img {
+        opacity: 0;
+      }
+    }
+
+    // Clips start transparent and fade in once a frame is ready, over the monogram backdrop.
+    video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: brightness(0.7);
+      transition: opacity 0.6s $ease-out;
+
+      &.is-loaded {
+        opacity: 1;
+      }
+    }
+
+    // Projects without imagery yet: blueprint grid, one warm light and a ghost monogram.
+    &--default {
+      background:
+        radial-gradient(70% 80% at 80% 20%, rgba($text-accent, 0.2), transparent 65%),
+        linear-gradient(rgba($text-primary, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba($text-primary, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        $bg-primary;
+    }
+
+    &--alt {
+      background:
+        radial-gradient(70% 80% at 85% 85%, rgba($text-accent, 0.16), transparent 65%),
+        linear-gradient(rgba($text-primary, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba($text-primary, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        $bg-primary;
+    }
+  }
+
+  &__ghost {
+    position: absolute;
+    top: 50%;
+    right: -0.04em;
+    transform: translateY(-55%);
+    color: rgba($text-primary, 0.05);
+    font-family: $font-mono;
+    font-size: clamp(9rem, 28vw, 26rem);
+    font-weight: $fw-medium;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  // Scrims: a left wash for the copy and a bottom fade so the page colour closes the frame.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: linear-gradient(
+      90deg,
+      rgba($bg-primary, 0.94) 0%,
+      rgba($bg-primary, 0.78) 34%,
+      rgba($bg-primary, 0.2) 68%,
+      rgba($bg-primary, 0.05) 100%
+    );
+  }
+
+  &::after {
+    background: linear-gradient(to top, rgba($bg-primary, 0.85), transparent 38%);
+  }
+
+  &__slides {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  &__slide {
+    position: absolute;
+    bottom: clamp(56px, 11vh, 128px);
+    left: max($space-lg, 8vw);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+    width: min(640px, calc(100% - 2 * #{$space-lg}));
+    visibility: hidden;
+
+    &.is-active {
+      visibility: visible;
+    }
+  }
+
+  &__title {
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+    line-height: 0.95;
+    text-wrap: balance;
+    text-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+  }
+
+  &__tagline {
+    max-width: 44ch;
+    color: rgba($text-primary, 0.72);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm $space-xl;
+    padding-top: $space-md;
+    border-top: 1px solid rgba($text-primary, 0.14);
+
+    dt {
+      color: $text-secondary;
+      font-family: $font-mono;
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: $text-primary;
+      font-size: $fs-sm;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-md;
+    margin-top: $space-sm;
+
+    .button svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform $duration-fast $ease-out;
+    }
+
+    .button:hover svg {
+      transform: translateX(3px);
+    }
+
+    .chip {
+      background: rgba($bg-primary, 0.4);
+    }
+  }
+
+  // Vertical rail: up, one numbered stop per project, down.
+  &__rail {
+    position: absolute;
+    top: 50%;
+    right: max($space-lg, 3vw);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-sm;
+    transform: translateY(-50%);
+  }
+
+  &__arrow {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba($text-primary, 0.18);
+    border-radius: 50%;
+    background: rgba($bg-primary, 0.45);
+    backdrop-filter: blur(10px);
+    color: $text-primary;
+    cursor: pointer;
+    transition: border-color $duration-fast $ease-out, opacity $duration-fast $ease-out;
+
+    &:hover {
+      border-color: rgba($text-primary, 0.5);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    flex-direction: column;
+    padding-block: $space-xs;
+  }
+
+  &__dot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: $space-sm;
+    min-width: 44px;
+    min-height: 36px;
+    border: 0;
+    background: none;
+    color: rgba($text-primary, 0.4);
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: color $duration-fast $ease-out;
+
+    &::before {
+      content: '';
+      width: 10px;
+      height: 1px;
+      background: currentColor;
+      transition: width $duration-base $ease-out, background-color $duration-base $ease-out;
+    }
+
+    &:hover {
+      color: rgba($text-primary, 0.8);
+    }
+
+    &.is-active {
+      color: $text-primary;
+
+      &::before {
+        width: 24px;
+        background: $text-accent;
+      }
+    }
+  }
+
+  &__arrow:focus-visible,
+  &__dot:focus-visible {
+    outline: 2px solid $text-accent;
+    outline-offset: 2px;
+  }
+
+  // Big index numeral, the page's type moment.
+  &__counter {
+    position: absolute;
+    right: max(calc(#{$space-lg} + 72px), 9vw);
+    bottom: clamp(48px, 10vh, 116px);
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: $space-sm;
+    pointer-events: none;
+  }
+
+  &__current {
+    display: inline-block;
+    color: rgba($text-primary, 0.92);
+    font-family: $font-heading;
+    font-size: clamp(5rem, 11vw, 10rem);
+    font-weight: $fw-regular;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__total {
+    padding-bottom: 0.4em;
+    color: $text-secondary;
+    font-family: $font-mono;
+    font-size: $fs-sm;
+  }
+
+  &__hint {
+    position: absolute;
+    bottom: $space-lg;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    color: rgba($text-primary, 0.45);
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  // Hidden until GSAP brings the first slide in, so it doesn't flash at rest before the entrance.
+  :root.js & .is-active [data-part] {
+    visibility: hidden;
+  }
+
+  // Phones: copy anchored to the bottom over a stronger bottom scrim; swipe replaces the rail.
+  @media (max-width: #{$bp-md - 1px}) {
+    &::before {
+      background: linear-gradient(
+        to top,
+        rgba($bg-primary, 0.97) 0%,
+        rgba($bg-primary, 0.85) 45%,
+        rgba($bg-primary, 0.25) 80%,
+        rgba($bg-primary, 0.1) 100%
+      );
+    }
+
+    &__bg img {
+      object-position: 78% 40%;
+    }
+
+    &__slide {
+      bottom: calc(#{$space-xl} + 40px);
+      left: $space-md;
+      width: calc(100% - 2 * #{$space-md} - 56px);
+      gap: 0.75rem;
+    }
+
+    &__title {
+      font-size: clamp(2.1rem, 9vw, 2.75rem);
+    }
+
+    &__tagline {
+      font-size: 0.9375rem;
+    }
+
+    &__meta {
+      gap: $space-xs $space-lg;
+
+      > div:nth-child(2) {
+        display: none;
+      }
+    }
+
+    &__actions .chips {
+      display: none;
+    }
+
+    &__rail,
+    &__hint {
+      display: none;
+    }
+
+    &__counter {
+      top: 84px;
+      right: $space-md;
+      bottom: auto;
+    }
+
+    &__current {
+      font-size: 4rem;
+    }
+  }
+}
+
+// ----------------------------------------------------------
+// Grid view
+// ----------------------------------------------------------
+.projects-index {
   @include container;
-  padding-block: $space-2xl;
+  padding-block: calc(#{$space-2xl} + #{$space-lg}) $space-2xl;
 
   &__intro {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: $space-md;
-    min-height: 50vh;
-    min-height: 50svh;
-    justify-content: center;
     margin-bottom: $space-xl;
-
-    // Hidden until GSAP animates them in, to avoid a flash before the JS loads.
-    > * {
-      visibility: hidden;
-    }
   }
 
   &__lead {

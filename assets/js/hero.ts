@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { markReady } from './ready';
 import { stack, techGraphic } from './stack';
 
 const directions = {
@@ -12,11 +13,6 @@ function renderStack(list: HTMLElement) {
   list.innerHTML = stack
     .map((tech) => `<li class="hero__tech">${techGraphic(tech, 'hero__aws')}<span>${tech.label}</span></li>`)
     .join('');
-}
-
-// Tells the inline script in index.html that GSAP owns the hidden hero pieces, so it must not unhide them.
-function markReady() {
-  (window as Window & { __appReady?: boolean }).__appReady = true;
 }
 
 // Scoped to the Barba container: during a transition the outgoing page is still in the DOM.
