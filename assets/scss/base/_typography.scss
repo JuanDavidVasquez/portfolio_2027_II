@@ -1,28 +1,53 @@
 @use '../abstracts' as *;
 
+// Set on html too so nothing flashes white before the body paints.
+html,
 body {
   background: $bg-primary;
+}
+
+body {
   color: $text-primary;
   font-family: $font-body;
   font-size: $fs-base;
   line-height: $lh-base;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // Fine grain over everything: ties the hero photo to the flat UI and hides gradient banding.
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal + 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+  }
+}
+
+::selection {
+  background: rgba($text-accent, 0.3);
+  color: $text-primary;
 }
 
 h1,
 h2,
 h3 {
   font-family: $font-heading;
-  font-weight: $fw-bold;
+  font-weight: $fw-medium;
   line-height: $lh-tight;
+  letter-spacing: -0.02em;
 }
 
 h1 {
   font-size: $fs-3xl;
+  line-height: 0.95;
 }
 
 h2 {
   font-size: $fs-2xl;
+  line-height: 1.05;
 }
 
 h3 {

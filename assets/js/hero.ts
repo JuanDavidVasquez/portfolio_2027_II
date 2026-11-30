@@ -14,6 +14,11 @@ function renderStack(list: HTMLElement) {
     .join('');
 }
 
+// Tells the inline script in index.html that GSAP owns the hidden hero pieces, so it must not unhide them.
+function markReady() {
+  (window as Window & { __appReady?: boolean }).__appReady = true;
+}
+
 // Scoped to the Barba container: during a transition the outgoing page is still in the DOM.
 export function initHero(root: ParentNode = document) {
   const hero = root.querySelector<HTMLElement>('.hero');
@@ -26,6 +31,17 @@ export function initHero(root: ParentNode = document) {
   // Title and description move as one block so they stay together while scaling.
   const title = content?.querySelector<HTMLElement>('.hero__heading');
   if (!content || !title) return;
+
+  const items = gsap.utils.toArray<HTMLElement>('.hero__item', hero);
+  const techs = hero.querySelectorAll<HTMLElement>('.hero__tech');
+  const outro = hero.querySelectorAll<HTMLElement>('.hero__tagline, .hero__actions');
+
+  // Reduced motion: the finished scene, no pin and no scrubbing.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.set([title, ...items, ...techs, ...outro], { autoAlpha: 1 });
+    markReady();
+    return;
+  }
 
   // Offsets are layout-based (not getBoundingClientRect) so the current transform doesn't skew them on refresh.
   const centerX = () =>
@@ -75,10 +91,14 @@ export function initHero(root: ParentNode = document) {
 
   placeTitle(0);
 
-  gsap.utils.toArray<HTMLElement>('.hero__item', hero).forEach((item, i) => {
+  items.forEach((item, i) => {
     const from = item.dataset.from as keyof typeof directions;
     tl.from(item, { ...directions[from], autoAlpha: 0 }, i * 0.3);
   });
 
-  tl.from(hero.querySelectorAll('.hero__tech'), { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.1 });
+  tl.from(techs, { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.1 });
+  // The pitch arrives last, once the desk is set and the title has settled beside it.
+  tl.from(outro, { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.15 }, '-=0.6');
+
+  markReady();
 }

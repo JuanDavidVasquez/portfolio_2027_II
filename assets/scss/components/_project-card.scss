@@ -1,24 +1,26 @@
 @use '../abstracts' as *;
 
 // Placeholder artwork until each project has a screenshot; an <img> placed inside fills it instead.
+// A faint blueprint grid and one warm light keep it on palette without pretending to be a screenshot.
 .project-cover {
   @include flex-center;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: $radius-md;
+  border-radius: $radius-lg;
   background:
-    radial-gradient(circle at 75% 20%, rgba($text-accent, 0.35), transparent 55%),
-    $gradient-dark;
+    radial-gradient(120% 90% at 85% 0%, rgba($text-accent, 0.22), transparent 60%),
+    linear-gradient(rgba($text-primary, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba($text-primary, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    $bg-primary;
 
   span {
-    background: $gradient-primary;
-    background-clip: text;
-    color: transparent;
+    color: rgba($text-primary, 0.88);
     font-family: $font-mono;
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    font-weight: $fw-medium;
-    letter-spacing: 0.08em;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-weight: $fw-regular;
+    letter-spacing: 0.06em;
+    transition: transform 0.7s $ease-out;
   }
 
   img {
@@ -27,16 +29,16 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.7s $ease-out;
   }
 
+  // Light from the opposite corner, so neighbouring cards don't look identical.
   &--alt {
     background:
-      radial-gradient(circle at 25% 80%, rgba(#6a5af9, 0.4), transparent 55%),
-      $gradient-dark;
-
-    span {
-      background-image: $gradient-secondary;
-    }
+      radial-gradient(120% 90% at 15% 100%, rgba($text-accent, 0.18), transparent 60%),
+      linear-gradient(rgba($text-primary, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba($text-primary, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+      $bg-primary;
   }
 }
 
@@ -51,12 +53,13 @@
 
 .project-card {
   border: $border;
-  border-radius: $radius-lg;
+  border-radius: 24px;
   background: $bg-secondary;
-  transition: border-color $duration-base $ease-out;
+  transition: border-color $duration-base $ease-out, transform $duration-base $ease-out;
 
   &:hover {
-    border-color: $text-accent;
+    border-color: rgba($text-primary, 0.28);
+    transform: translateY(-4px);
   }
 
   &__link {
@@ -64,15 +67,18 @@
     flex-direction: column;
     gap: $space-md;
     height: 100%;
-    padding: $space-md;
+    padding: 0.75rem;
+    border-radius: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $text-accent;
+      outline-offset: 3px;
+    }
   }
 
-  .project-cover {
-    transition: transform $duration-slow $ease-out;
-  }
-
-  &:hover .project-cover {
-    transform: scale(1.02);
+  &:hover .project-cover span,
+  &:hover .project-cover img {
+    transform: scale(1.05);
   }
 
   &__body {
@@ -81,11 +87,20 @@
     flex-direction: column;
     align-items: flex-start;
     gap: $space-sm;
-    padding: $space-sm;
+    padding: $space-sm $space-sm $space-md;
+
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
 
     h2,
     h3 {
-      font-size: $fs-xl;
+      font-size: clamp(1.4rem, 2vw, $fs-xl);
+    }
+
+    p {
+      max-width: 34ch;
     }
 
     .chips {

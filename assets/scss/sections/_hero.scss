@@ -30,6 +30,7 @@
     h1 {
       color: $text-primary;
       white-space: nowrap;
+      text-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
     }
     p {
       color: $text-secondary;
@@ -44,10 +45,42 @@
     pointer-events: none;
   }
 
-  // Hidden until GSAP animates them in, to avoid a flash before the JS loads.
-  &__item,
-  &__tech,
-  &__heading {
+  // Fades the photo into the page colour so the next section does not start on a hard edge.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 6;
+    height: 22%;
+    background: linear-gradient(to bottom, transparent, $bg-primary);
+    pointer-events: none;
+  }
+
+  &__tagline {
+    max-width: 30ch;
+    margin-top: $space-sm;
+    color: rgba($text-primary, 0.72);
+    font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+    line-height: 1.55;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-sm $space-md;
+  }
+
+  // Hidden until GSAP animates them in, to avoid a flash before the JS loads. The .js class is
+  // dropped by the inline script in index.html if the app never boots, so the scene still shows.
+  :root.js &__item,
+  :root.js &__tech,
+  :root.js &__heading,
+  :root.js &__tagline,
+  :root.js &__actions {
     visibility: hidden;
   }
 
@@ -68,7 +101,7 @@
   &__stack {
     position: absolute;
     left: 32%;
-    top: 6%;
+    top: clamp(84px, 11%, 140px);
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: $space-md;
@@ -100,11 +133,35 @@
   // In portrait the scene keeps its landscape composition: a 16:9 box wide enough that its
   // right half (where every item lives, 50%–105%) fills the screen, anchored to the desk.
   @media (orientation: portrait) {
+    // Pitch at the top, stack under it, desk at the bottom: three bands that never overlap.
     &__content {
       align-items: flex-start;
-      justify-content: center;
+      justify-content: flex-start;
       max-width: none;
-      padding: 18svh $space-md 0;
+      padding: max(84px, 11svh) $space-lg 0;
+    }
+
+    &__heading {
+      align-items: flex-start;
+      gap: $space-xs;
+    }
+
+    &__tagline {
+      max-width: 34ch;
+      margin-top: 0;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    &__actions {
+      justify-content: flex-start;
+    }
+
+    // Short phones only have room for the name and the actions above the desk.
+    @media (max-height: 740px) {
+      &__tagline {
+        display: none;
+      }
     }
 
     &__scene {
@@ -113,19 +170,39 @@
       aspect-ratio: 16 / 9;
     }
 
-    // Percentages are of the 180vw scene: this centers a 90vw-wide grid above the monitor.
+    // Percentages are of the 180vw scene: a 90vw-wide grid whose bottom edge sits just above the
+    // monitor (which starts at 26% of the scene), so it fills the gap between the pitch and the desk.
     &__stack {
       left: 52.5%;
-      top: -30%;
+      top: auto;
+      bottom: 78%;
       width: 50%;
     }
 
-    &__tech {
-      font-size: 0.6rem;
+    // Icons only, two rows: the labels stay for screen readers but the band gets ~100px shorter.
+    &__stack {
+      grid-template-columns: repeat(8, 1fr);
+      gap: $space-md $space-sm;
+    }
 
+    &__tech {
       svg {
-        width: 20px;
+        width: 22px;
       }
+
+      > span:last-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    &__aws {
+      font-size: 13px;
+      line-height: 22px;
     }
   }
 }

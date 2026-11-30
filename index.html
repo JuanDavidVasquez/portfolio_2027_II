@@ -4,10 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juan Vasquez · Software Engineer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f0f12%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2715%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23ff6b35%27%3EJV%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="./assets/scss/main.scss">
+    <!-- Hero pieces start hidden only while JS is expected; if the app never boots they show in their final place. -->
+    <script>
+        document.documentElement.classList.add('js');
+        setTimeout(function () { if (!window.__appReady) document.documentElement.classList.remove('js'); }, 4000);
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -31,6 +37,11 @@
                     <h1>Juan Vasquez</h1>
                     <p data-i18n="home.hero.role">Software Engineer</p>
                 </div>
+                <p class="hero__tagline" data-i18n="home.hero.tagline">Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.</p>
+                <div class="hero__actions">
+                    <a href="./projects/" class="button" data-i18n="home.hero.cta">Ver proyectos</a>
+                    <a href="./docs/juan-david-vasquez-cv.pdf" download="CV Juan David Vásquez.pdf" class="button button--ghost" data-i18n="footer.cv">Descargar CV</a>
+                </div>
             </div>
 
             <div class="hero__scene">
@@ -49,7 +60,7 @@
             <div class="about-preview__text" data-reveal>
                 <span class="eyebrow" data-i18n="home.about.eyebrow">Sobre mí</span>
                 <h2 data-i18n="home.about.title">Construyo productos web de punta a punta</h2>
-                <p data-i18n="home.about.text">Soy Senior Full Stack Software Engineer con más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. Lideré técnicamente soluciones para Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial e IA aplicada.</p>
+                <p data-i18n="home.about.text">Soy Senior Full Stack Software Engineer con más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. Lideré técnicamente soluciones para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial e IA aplicada.</p>
                 <a href="./about/" class="button" data-i18n="home.about.cta">Conocer más</a>
             </div>
 

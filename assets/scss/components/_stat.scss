@@ -1,26 +1,25 @@
 @use '../abstracts' as *;
 
+// Big light numerals on a hairline instead of boxed cards: size carries the weight, not borders.
 .stat {
   display: flex;
   flex-direction: column;
-  gap: $space-xs;
-  padding: $space-lg;
-  border: $border;
-  border-radius: $radius-lg;
-  background: rgba($bg-primary, 0.4);
+  gap: $space-sm;
+  padding-top: $space-md;
+  border-top: $border;
 
   &__value {
-    font-family: $font-heading;
-    font-size: $fs-2xl;
-    font-weight: $fw-bold;
-    line-height: $lh-tight;
+    color: $text-primary;
+    font-family: $font-body;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: $fw-light;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
-    background: $gradient-primary;
-    background-clip: text;
-    color: transparent;
   }
 
   &__label {
+    max-width: 18ch;
     color: $text-secondary;
     font-size: $fs-sm;
   }

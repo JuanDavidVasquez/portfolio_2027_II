@@ -7,6 +7,8 @@ export function reveal(scope: Element) {
       autoAlpha: 0,
       duration: 0.8,
       ease: 'power3.out',
+      // Hands the transform back to CSS so hover lifts still work after the reveal.
+      clearProps: 'transform',
       scrollTrigger: { trigger: el, start: 'top 85%' },
     });
   });
