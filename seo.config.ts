@@ -5,7 +5,7 @@ import type { Plugin, HtmlTagDescriptor } from 'vite';
 export const SITE_URL = (process.env.SITE_URL ?? 'https://juandavidvasquez.github.io/portfolio_2027_II/').replace(/\/?$/, '/');
 
 const SITE_NAME = 'Juan Vasquez · Software Engineer';
-const OG_IMAGE = 'og/og-image.png';
+const OG_IMAGE = 'og/og-image.jpg';
 const OG_IMAGE_ALT = 'Juan David Vásquez · Senior Full Stack Software Engineer';
 
 const es = JSON.parse(readFileSync(new URL('./assets/i18n/locales/es.json', import.meta.url), 'utf8'));
@@ -73,7 +73,7 @@ function tagsFor(route: string, title: string): HtmlTagDescriptor[] {
     meta({ property: 'og:url', content: url }),
     meta({ property: 'og:image', content: image }),
     meta({ property: 'og:image:secure_url', content: image }),
-    meta({ property: 'og:image:type', content: 'image/png' }),
+    meta({ property: 'og:image:type', content: 'image/jpeg' }),
     meta({ property: 'og:image:width', content: '1200' }),
     meta({ property: 'og:image:height', content: '630' }),
     meta({ property: 'og:image:alt', content: OG_IMAGE_ALT }),
