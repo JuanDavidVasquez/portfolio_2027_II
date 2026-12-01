@@ -238,6 +238,99 @@
           "Interactive map of Colombia by department and municipality."
         ],
         "result": "Shelters work from a single place and adopters find animals near them."
+      },
+      "hospital-audit": {
+        "pageTitle": "Medical billing audit platform · Juan Vasquez",
+        "type": "Healthcare · Medical audit",
+        "title": "Medical billing audit platform",
+        "tagline": "Auditors verify that what each hospital charged the patient is correct before the insurer approves payment.",
+        "role": "Full Stack Developer",
+        "company": "Client under NDA",
+        "year": "2024",
+        "context": "The entity paying for health services needed to validate thousands of charges from different medical centers, split the work among auditors and prevent a single person from controlling a record end to end.",
+        "solution": "I built a Node.js API that loads records from Excel into MySQL and serves each auditor only what is assigned to them, a Nuxt app to audit across up to 4 stages, and an admin backoffice to manage assignments and reporting.",
+        "highlights": [
+          "Bulk record import from Excel into the database.",
+          "Up to 4 audit stages; any of them can close the case by approving the charge.",
+          "Anti-fraud rule: an auditor can take part in only 1 of the 4 stages of a record.",
+          "Auditors reassignable per medical center and per stage from the backoffice.",
+          "Reporting by medical center and by auditor."
+        ],
+        "result": "The insurer decides whether a charge passes with full traceability and without concentrating control in one person."
+      },
+      "party-network": {
+        "pageTitle": "Electoral process management for parties · Juan Vasquez",
+        "type": "Politics · Organization",
+        "title": "Electoral process management for parties",
+        "tagline": "Groups, events, meetings, chat and badges to coordinate party leaders according to their permission tree.",
+        "role": "Full Stack Developer",
+        "company": "Client under NDA",
+        "year": "2025",
+        "context": "A political party needed to organize its leadership structure during the electoral process: form groups, call events and meetings, and communicate while respecting each level of the hierarchy.",
+        "solution": "I built a platform with NestJS and Nuxt on MySQL with a hierarchical permission tree, plus WebSockets for real-time chat and notifications between leaders.",
+        "highlights": [
+          "Hierarchical permission tree defining who sees and manages whom.",
+          "Group and event creation and meeting management.",
+          "Real-time chat between leaders with WebSockets.",
+          "Badge creation and assignment to recognize members."
+        ],
+        "result": "The party structure is coordinated from one place and each leader works only with their own team."
+      },
+      "intranet": {
+        "pageTitle": "Corporate intranet · Juan Vasquez",
+        "type": "Enterprise · Human resources",
+        "title": "Corporate intranet",
+        "tagline": "HR, hiring, time tracking and feedback to follow up on staff performance.",
+        "role": "Full Stack Developer",
+        "company": "Client under NDA",
+        "year": "2023",
+        "context": "The company handled hiring, schedules and staff performance in separate tools, with no clear view of who was at risk of leaving or kept accumulating issues.",
+        "solution": "I built an intranet with a Laravel and Node.js backend, a GraphQL API, a React frontend and sockets for real time, combining MySQL for transactional data and MongoDB for activity logs and feedback.",
+        "highlights": [
+          "HR and hiring modules with reporting.",
+          "Time tracking: staff log their activities.",
+          "Positive and negative feedback and success stories per person.",
+          "Indicators to anticipate resignations or decide dismissals based on history.",
+          "Real-time notifications with sockets."
+        ],
+        "result": "HR makes staffing decisions with behavior and performance data, not just impressions."
+      },
+      "cafeteria-system": {
+        "pageTitle": "Cafeteria system · Juan Vasquez",
+        "type": "Retail · Real time",
+        "title": "Cafeteria system",
+        "tagline": "Inventory, recipes, digital menu and Stripe payments, with real-time orders for the register, kitchen and customer.",
+        "role": "Full Stack Developer",
+        "company": "Freelance",
+        "year": "2023",
+        "context": "The cafeteria took orders by hand, lost track of inventory, and customers had no idea what state their order was in.",
+        "solution": "I built an app with Node.js, React and MongoDB: a digital menu, Stripe checkout and sockets that sync every order between register, kitchen and customer.",
+        "highlights": [
+          "Inventory deducted according to each product recipe.",
+          "Digital menu to order from a phone.",
+          "Stripe payments.",
+          "Real-time orders at the register, in the kitchen and for each customer."
+        ],
+        "result": "Fewer order mistakes, up-to-date inventory and customers following their order live."
+      },
+      "portfolio": {
+        "pageTitle": "This portfolio · Juan Vasquez",
+        "type": "Own project · Frontend",
+        "title": "This portfolio",
+        "tagline": "Multi-page static site with Vite and framework-free TypeScript, GSAP and Barba.js transitions, bilingual ES/EN.",
+        "role": "Design and development",
+        "company": "Own project",
+        "year": "2026",
+        "context": "I wanted a fast, accessible, SEO-friendly portfolio that showed my work with polished animations, without relying on a heavy framework.",
+        "solution": "I built it with HTML, SCSS and TypeScript on Vite (Rolldown), GSAP for animation, Barba.js for page transitions without reloads and a custom i18n system. A Vite plugin generates SEO metadata, Open Graph, sitemap and robots.txt, and it ships to GitHub Pages.",
+        "highlights": [
+          "Vanilla TypeScript and SCSS, no UI framework.",
+          "Page transitions with Barba.js and animations with GSAP.",
+          "Bilingual ES/EN with a custom i18n based on data-i18n attributes.",
+          "Vite plugin for SEO: meta tags, Open Graph, JSON-LD, sitemap and robots.txt.",
+          "Icons from simple-icons and static deploy on GitHub Pages."
+        ],
+        "result": "A light, fast site that is easy to maintain and indexes well in search engines."
       }
     },
     "showcase": {
@@ -257,7 +350,7 @@
     "intro": {
       "eyebrow": "Skills",
       "title": "My tech stack",
-      "text": "The technologies I use to design, build and ship products, and the projects where I've used them in production."
+      "text": "The technologies I use to design, build and ship products, each with the projects where I have used it."
     },
     "categories": {
       "languages": "Languages",
@@ -270,7 +363,8 @@
     },
     "items": {
       "rest": "REST APIs",
-      "vision": "Computer vision"
+      "vision": "Computer vision",
+      "payments": "Payment gateways"
     },
     "usedIn": "Projects where I used it",
     "projects": {
@@ -280,11 +374,19 @@
       "onelessonperday": "OneLessonPerDay",
       "onelessonperday-v1": "OneLessonPerDay v1",
       "onelessonperday-v2": "OneLessonPerDay v2",
+      "hospital-audit": "Medical billing audit",
+      "party-network": "Political party management",
       "crms": "Internal-management CRMs",
       "cafeteria-system": "Cafeteria system",
       "cafeteria-lite": "Mini cafeteria",
       "intranet": "Corporate intranet",
-      "portfolio": "This portfolio"
+      "portfolio": "This portfolio",
+      "freelance": "Freelance projects"
+    },
+    "stats": {
+      "techs": "technologies in use",
+      "projects": "projects delivered",
+      "years": "years of experience"
     }
   },
   "notFound": {

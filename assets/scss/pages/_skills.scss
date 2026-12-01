@@ -26,12 +26,64 @@
     line-height: $lh-loose;
   }
 
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-md;
+    width: 100%;
+    margin-top: $space-lg;
+  }
+
+  // Heading pinned on the left while the grid scrolls past: echoes the sticky experience cards on About.
   &__group {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: $space-lg;
     padding-block: $space-xl;
     border-top: $border;
+    scroll-margin-top: $space-xl;
+
+    @include respond(md) {
+      grid-template-columns: minmax(12rem, 1fr) 3fr;
+      align-items: start;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    @include respond(md) {
+      position: sticky;
+      top: clamp(5rem, 12vh, 7rem);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    }
+  }
+
+  &__index {
+    color: $text-accent;
+    font-family: $font-mono;
+    font-size: $fs-sm;
+    letter-spacing: 0.08em;
+  }
+
+  // Giant outlined count, like the outlined years on the About cards.
+  &__count {
+    color: transparent;
+    font-family: $font-heading;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+    user-select: none;
+    display: none;
+
+    @include respond(md) {
+      display: block;
+    }
   }
 
   &__grid {
@@ -51,18 +103,71 @@
   flex-direction: column;
   align-items: flex-start;
   gap: $space-sm;
+  position: relative;
+  isolation: isolate;
   padding: $space-md;
-  border: $border;
   border-radius: $radius-lg;
-  background: $bg-secondary;
-  transition: border-color $duration-base $ease-out;
+  // Same blue glow as the About specialty cards.
+  background: linear-gradient(160deg, rgba(40, 70, 190, 0.12), transparent 60%), $bg-secondary;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  transition: translate $duration-base $ease-out;
 
   @include respond(md) {
     padding: $space-lg;
   }
 
+  // Glass rim (web-builder surfaces #1): hairline bright top and bottom, fading at the sides.
+  // Hover ring (surfaces #6): an accent gradient fades in over the rim.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  &::before {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.08) 25%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(255, 255, 255, 0.08) 75%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  }
+
+  &::after {
+    background: linear-gradient(135deg, $text-accent, rgba(40, 70, 190, 0.9), $text-accent);
+    background-size: 200% 200%;
+    opacity: 0;
+    transition: opacity $duration-base $ease-out;
+    animation: skill-ring 6s ease infinite;
+  }
+
   &:hover {
-    border-color: $text-accent;
+    translate: 0 -4px;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+
+    &:hover {
+      translate: none;
+    }
   }
 
   &__icon {
@@ -113,10 +218,34 @@
     white-space: normal;
     transition: border-color $duration-fast $ease-out, color $duration-fast $ease-out;
 
-    // Only linked case studies react to hover; plain labels stay still.
-    &:is(a):hover {
-      border-color: $text-accent;
+    // Only linked case studies react to hover; plain labels stay still and look quieter (dashed, no arrow).
+    &:is(a) {
       color: $text-primary;
+
+      &::after {
+        content: ' ↗';
+        color: $text-accent;
+      }
+
+      &:hover {
+        border-color: $text-accent;
+      }
     }
+
+    &:not(a) {
+      border-style: dashed;
+      opacity: 0.7;
+    }
+  }
+}
+
+@keyframes skill-ring {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
   }
 }

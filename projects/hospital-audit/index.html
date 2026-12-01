@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de auditoría de cuentas médicas · Juan Vasquez</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f0f12%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2715%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23ff6b35%27%3EJV%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../../assets/scss/main.scss">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-header__nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+            <a href="../../" data-route="home" data-i18n="nav.home">Inicio</a>
+            <a href="../../about/" data-route="about" data-i18n="nav.about">Sobre mí</a>
+            <a href="../../skills/" data-route="skills" data-i18n="nav.skills">Habilidades</a>
+            <a href="../" data-route="projects" data-i18n="nav.projects">Proyectos</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </header>
+
+    <div data-barba="wrapper">
+    <main data-barba="container" data-barba-namespace="project" data-i18n-title="projects.items.hospital-audit.pageTitle" class="project-page">
+        <section class="project-page__intro">
+            <a href="../" class="project-page__back" data-i18n="projects.labels.back">Volver a proyectos</a>
+            <span class="eyebrow" data-i18n="projects.items.hospital-audit.type">Salud · Auditoría médica</span>
+            <h1 data-i18n="projects.items.hospital-audit.title">Plataforma de auditoría de cuentas médicas</h1>
+            <p class="project-page__lead" data-i18n="projects.items.hospital-audit.tagline">Auditores verifican que lo cobrado por cada hospital al paciente sea correcto antes de que la aseguradora apruebe el pago.</p>
+            <dl class="project-page__meta">
+                <div>
+                    <dt data-i18n="projects.labels.role">Rol</dt>
+                    <dd data-i18n="projects.items.hospital-audit.role">Full Stack Developer</dd>
+                </div>
+                <div>
+                    <dt data-i18n="projects.labels.company">Contexto</dt>
+                    <dd data-i18n="projects.items.hospital-audit.company">Cliente bajo NDA</dd>
+                </div>
+                <div>
+                    <dt data-i18n="projects.labels.year">Año</dt>
+                    <dd data-i18n="projects.items.hospital-audit.year">2024</dd>
+                </div>
+            </dl>
+            <ul class="chips" aria-label="Tecnologías" data-i18n-attr="aria-label:projects.labels.stack">
+                <li class="chip">Node.js</li>
+                <li class="chip">Nuxt</li>
+                <li class="chip">MySQL</li>
+                <li class="chip">REST API</li>
+            </ul>
+        </section>
+
+        <div class="project-cover project-page__cover" aria-hidden="true" data-reveal><span>AUD</span><img src="../../assets/img/projects/hospital-audit/cover.svg" alt="" decoding="async"></div>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.context">El reto</h2>
+            <p data-i18n="projects.items.hospital-audit.context">La entidad que paga los servicios de salud necesitaba validar miles de cobros de distintos centros médicos, repartir el trabajo entre auditores y evitar que una sola persona controlara todo el proceso de un registro.</p>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.solution">La solución</h2>
+            <p data-i18n="projects.items.hospital-audit.solution">Construí una API en Node.js que carga los registros desde un Excel a MySQL y entrega a cada auditor solo lo que tiene asignado, una app en Nuxt para auditar en hasta 4 instancias y un backoffice para el administrador que gestiona asignaciones y reportería.</p>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.highlights">Lo más destacado</h2>
+            <ul class="project-page__highlights">
+                <li data-i18n="projects.items.hospital-audit.highlights.0">Carga masiva de registros desde Excel a la base de datos.</li>
+                <li data-i18n="projects.items.hospital-audit.highlights.1">Flujo de hasta 4 instancias; cualquiera puede cerrar el caso aprobando el cobro.</li>
+                <li data-i18n="projects.items.hospital-audit.highlights.2">Control antifraude: un auditor solo puede participar en 1 de las 4 instancias de un registro.</li>
+                <li data-i18n="projects.items.hospital-audit.highlights.3">Auditores reasignables por centro médico y por instancia desde el backoffice.</li>
+                <li data-i18n="projects.items.hospital-audit.highlights.4">Reportería por centro médico y por auditor.</li>
+            </ul>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.result">Resultado</h2>
+            <p class="project-page__result" data-i18n="projects.items.hospital-audit.result">La aseguradora decide si un cobro pasa o no con trazabilidad completa y sin concentrar el control en una sola persona.</p>
+        </section>
+
+        <nav class="project-page__footer" data-reveal>
+            <a href="../party-network/" class="project-page__next">
+                <span class="eyebrow" data-i18n="projects.labels.next">Siguiente proyecto</span>
+                <span class="project-page__next-title" data-i18n="projects.items.party-network.title">Gestión de procesos electorales para partidos</span>
+            </a>
+            <a href="../" class="button button--ghost" data-i18n="projects.labels.back">Volver a proyectos</a>
+        </nav>
+    </main>
+    </div>
+
+    <footer class="site-footer">
+        <nav class="site-footer__links" aria-label="Contacto" data-i18n-attr="aria-label:footer.label">
+            <a href="mailto:Ingjuandavid@hotmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/juan-david-vasquez-73778126/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/JuanDavidVasquez" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <a href="../../docs/juan-david-vasquez-cv.pdf" data-asset="docs/juan-david-vasquez-cv.pdf" download="CV Juan David Vásquez.pdf" class="button button--ghost" data-i18n="footer.cv">Descargar CV</a>
+        <p class="site-footer__copy">© 2026 Juan David Vásquez · Bogotá, Colombia</p>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.ts"></script>
+</body>
+</html>

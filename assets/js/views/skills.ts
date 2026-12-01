@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { t } from '../../i18n';
-import { reveal } from '../reveal';
+import { countUp, reveal } from '../reveal';
 import { categories, projectPage, type ProjectSlug, type Skill } from '../skills';
 import { techGraphic } from '../stack';
 
@@ -35,16 +35,32 @@ function renderSkill(skill: Skill) {
   </li>`;
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
 export function initSkills(container: HTMLElement) {
   const groups = container.querySelector<HTMLElement>('.skills-page__groups')!;
+  // Same "01 / 04" counter as the About experience cards, so both pages read as one system.
   groups.innerHTML = categories
     .map(
-      (category) => `<section class="skills-page__group" data-reveal>
-        ${translatable('h2', `skills.categories.${category.id}`, category.id)}
+      (category, i) => `<section class="skills-page__group" id="${category.id}">
+        <header class="skills-page__head">
+          <span class="skills-page__index">${pad(i + 1)} / ${pad(categories.length)}</span>
+          ${translatable('h2', `skills.categories.${category.id}`, category.id)}
+          <span class="skills-page__count">${pad(category.skills.length)}</span>
+        </header>
         <ul class="skills-page__grid">${category.skills.map(renderSkill).join('')}</ul>
       </section>`,
     )
     .join('');
+
+  // The tech count comes from the data, so the stat can't drift from the cards below it.
+  const techs = container.querySelector<HTMLElement>('[data-skill-total]');
+  if (techs) techs.dataset.count = techs.textContent = String(categories.reduce((n, c) => n + c.skills.length, 0));
+
+  // Groups are rendered by JS, so the browser can't jump to /skills/#ai on its own.
+  const id = location.hash.slice(1);
+  const target = id ? container.querySelector(`#${CSS.escape(id)}`) : null;
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
 
   return gsap.context(() => {
     gsap.from(container.querySelectorAll('.skills-page__intro > *'), {
@@ -56,5 +72,19 @@ export function initSkills(container: HTMLElement) {
       ease: 'power3.out',
     });
     reveal(container);
+    // Cards rise one after another as each group enters, instead of the grid landing as one block.
+    container.querySelectorAll('.skills-page__grid').forEach((grid) => {
+      gsap.from(grid.children, {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,translate',
+        scrollTrigger: { trigger: grid, start: 'top 85%' },
+      });
+    });
+    // Wait for the intro fade-in, otherwise the count finishes while the stats are still invisible.
+    countUp(container, { delay: 0.9, duration: 2 });
   }, container);
 }

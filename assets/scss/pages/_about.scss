@@ -35,6 +35,7 @@ $night-glow: radial-gradient(ellipse 60% 70% at 72% 40%, rgba(40, 70, 190, 0.32)
   }
 
   &__card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: $space-sm;
@@ -51,6 +52,18 @@ $night-glow: radial-gradient(ellipse 60% 70% at 72% 40%, rgba(40, 70, 190, 0.32)
 
     h3 {
       font-size: $fs-lg;
+    }
+
+    // The title link stretches over the whole card, which jumps to its group on /skills.
+    h3 a {
+      color: inherit;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
     }
   }
 

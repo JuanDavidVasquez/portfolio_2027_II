@@ -14,18 +14,19 @@ export function reveal(scope: Element) {
   });
 }
 
-export function countUp(scope: Element) {
+export function countUp(scope: Element, { delay = 0, duration = 2.4 } = {}) {
   gsap.utils.toArray<HTMLElement>('[data-count]', scope).forEach((el) => {
     const counter = { value: 0 };
     el.textContent = '0';
     gsap.to(counter, {
       value: Number(el.dataset.count),
-      duration: 1.6,
+      duration,
+      delay,
       ease: 'power2.out',
       onUpdate: () => {
         el.textContent = String(Math.round(counter.value));
       },
-      scrollTrigger: { trigger: el, start: 'top 85%' },
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
     });
   });
 }

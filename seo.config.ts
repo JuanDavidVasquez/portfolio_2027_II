@@ -35,13 +35,18 @@ const pages: Record<string, PageSeo> = {
     priority: 0.7,
   },
   'projects/': {
-    description: 'Proyectos en producción: verificación empresarial AML, asistente agrícola con IA, sistema electoral en tiempo real y plataforma de adopción de animales.',
+    description: 'Proyectos en producción: verificación empresarial AML, asistente agrícola con IA, sistema electoral en tiempo real, auditoría de cuentas médicas, gestión de partidos políticos, intranet de RR. HH., sistema de cafetería y plataforma de adopción de animales.',
     priority: 0.9,
   },
   'projects/business-verification/': { description: project('business-verification'), type: 'article', priority: 0.7 },
   'projects/agro-assistant/': { description: project('agro-assistant'), type: 'article', priority: 0.7 },
   'projects/elections/': { description: project('elections'), type: 'article', priority: 0.7 },
   'projects/onelessonperday/': { description: project('onelessonperday'), type: 'article', priority: 0.7 },
+  'projects/hospital-audit/': { description: project('hospital-audit'), type: 'article', priority: 0.7 },
+  'projects/party-network/': { description: project('party-network'), type: 'article', priority: 0.7 },
+  'projects/intranet/': { description: project('intranet'), type: 'article', priority: 0.7 },
+  'projects/cafeteria-system/': { description: project('cafeteria-system'), type: 'article', priority: 0.7 },
+  'projects/portfolio/': { description: project('portfolio'), type: 'article', priority: 0.7 },
   '404.html': { description: 'Página no encontrada.', noindex: true },
 };
 
