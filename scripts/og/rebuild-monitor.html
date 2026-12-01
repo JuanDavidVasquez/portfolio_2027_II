@@ -1,0 +1,21 @@
+<html><body><pre id=o></pre><script>
+const img=new Image();img.onload=()=>{
+  const W=410,H=409,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const SX0=16,SY0=18,SX1=398,SY1=312; // screen rect in new canvas
+  const rr=(x0,y0,x1,y1,r)=>{x.beginPath();x.roundRect(x0,y0,x1-x0,y1-y0,r);};
+  // stand first (behind bezel)
+  x.drawImage(img,130,326,200,83,130,326,200,83);
+  // bezel
+  rr(10,10,W-6,332,9);x.fillStyle='#06070c';x.fill();
+  x.strokeStyle='rgba(110,140,255,.18)';x.lineWidth=1.2;x.stroke();
+  // screen
+  x.save();rr(SX0,SY0,SX1,SY1,3);x.clip();
+  x.drawImage(img,16,18,320,294,16,18,320,294);
+  x.drawImage(img,333,18,3,294,336,18,SX1-336,294); // stretch right edge
+  // soft vignette toward the new edge so the stretch reads as glare falloff
+  const g=x.createLinearGradient(300,0,SX1,0);g.addColorStop(0,'rgba(6,8,20,0)');g.addColorStop(1,'rgba(6,8,20,.45)');x.fillStyle=g;x.fillRect(300,SY0,SX1-300,SY1-SY0);
+  x.restore();
+  document.getElementById('o').textContent=c.toDataURL('image/png');
+};
+img.src='file:///C:/work/juan_vasquez/vanilla/assets/img/hero/monitor.png';
+</script></body></html>

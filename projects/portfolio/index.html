@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Este portafolio · Juan Vasquez</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f0f12%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2715%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23ff6b35%27%3EJV%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../../assets/scss/main.scss">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-header__nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+            <a href="../../" data-route="home" data-i18n="nav.home">Inicio</a>
+            <a href="../../about/" data-route="about" data-i18n="nav.about">Sobre mí</a>
+            <a href="../../skills/" data-route="skills" data-i18n="nav.skills">Habilidades</a>
+            <a href="../" data-route="projects" data-i18n="nav.projects">Proyectos</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </header>
+
+    <div data-barba="wrapper">
+    <main data-barba="container" data-barba-namespace="project" data-i18n-title="projects.items.portfolio.pageTitle" class="project-page">
+        <section class="project-page__intro">
+            <a href="../" class="project-page__back" data-i18n="projects.labels.back">Volver a proyectos</a>
+            <span class="eyebrow" data-i18n="projects.items.portfolio.type">Proyecto propio · Frontend</span>
+            <h1 data-i18n="projects.items.portfolio.title">Este portafolio</h1>
+            <p class="project-page__lead" data-i18n="projects.items.portfolio.tagline">Sitio estático multipágina con Vite y TypeScript sin framework, transiciones con GSAP y Barba.js, y bilingüe ES/EN.</p>
+            <dl class="project-page__meta">
+                <div>
+                    <dt data-i18n="projects.labels.role">Rol</dt>
+                    <dd data-i18n="projects.items.portfolio.role">Diseño y desarrollo</dd>
+                </div>
+                <div>
+                    <dt data-i18n="projects.labels.company">Contexto</dt>
+                    <dd data-i18n="projects.items.portfolio.company">Proyecto propio</dd>
+                </div>
+                <div>
+                    <dt data-i18n="projects.labels.year">Año</dt>
+                    <dd data-i18n="projects.items.portfolio.year">2026</dd>
+                </div>
+            </dl>
+            <ul class="chips" aria-label="Tecnologías" data-i18n-attr="aria-label:projects.labels.stack">
+                <li class="chip">Vite</li>
+                <li class="chip">TypeScript</li>
+                <li class="chip">SCSS</li>
+                <li class="chip">GSAP</li>
+                <li class="chip">Barba.js</li>
+            </ul>
+        </section>
+
+        <div class="project-cover project-page__cover" aria-hidden="true" data-reveal><span>JV</span><img src="../../assets/img/projects/portfolio/cover.svg" alt="" decoding="async"></div>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.context">El reto</h2>
+            <p data-i18n="projects.items.portfolio.context">Quería un portafolio rápido, accesible y con buen SEO que mostrara mi trabajo con animaciones cuidadas, sin depender de un framework pesado.</p>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.solution">La solución</h2>
+            <p data-i18n="projects.items.portfolio.solution">Lo construí con HTML, SCSS y TypeScript sobre Vite (Rolldown), GSAP para animaciones, Barba.js para transiciones entre páginas sin recarga y un sistema propio de i18n. Un plugin de Vite genera metadatos SEO, Open Graph, sitemap y robots.txt, y se publica en GitHub Pages.</p>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.highlights">Lo más destacado</h2>
+            <ul class="project-page__highlights">
+                <li data-i18n="projects.items.portfolio.highlights.0">Vanilla TypeScript y SCSS, sin framework de UI.</li>
+                <li data-i18n="projects.items.portfolio.highlights.1">Transiciones entre páginas con Barba.js y animaciones con GSAP.</li>
+                <li data-i18n="projects.items.portfolio.highlights.2">Bilingüe ES/EN con i18n propio basado en atributos data-i18n.</li>
+                <li data-i18n="projects.items.portfolio.highlights.3">Plugin de Vite para SEO: meta tags, Open Graph, JSON-LD, sitemap y robots.txt.</li>
+                <li data-i18n="projects.items.portfolio.highlights.4">Íconos con simple-icons y despliegue estático en GitHub Pages.</li>
+            </ul>
+        </section>
+
+        <section class="project-page__section" data-reveal>
+            <h2 data-i18n="projects.labels.result">Resultado</h2>
+            <p class="project-page__result" data-i18n="projects.items.portfolio.result">Un sitio ligero y rápido, fácil de mantener y que se indexa bien en buscadores.</p>
+        </section>
+
+        <nav class="project-page__footer" data-reveal>
+            <a href="../business-verification/" class="project-page__next">
+                <span class="eyebrow" data-i18n="projects.labels.next">Siguiente proyecto</span>
+                <span class="project-page__next-title" data-i18n="projects.items.business-verification.title">Plataforma de verificación empresarial</span>
+            </a>
+            <a href="../" class="button button--ghost" data-i18n="projects.labels.back">Volver a proyectos</a>
+        </nav>
+    </main>
+    </div>
+
+    <footer class="site-footer">
+        <nav class="site-footer__links" aria-label="Contacto" data-i18n-attr="aria-label:footer.label">
+            <a href="mailto:Ingjuandavid@hotmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/juan-david-vasquez-73778126/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/JuanDavidVasquez" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <a href="../../docs/juan-david-vasquez-cv.pdf" data-asset="docs/juan-david-vasquez-cv.pdf" download="CV Juan David Vásquez.pdf" class="button button--ghost" data-i18n="footer.cv">Descargar CV</a>
+        <p class="site-footer__copy">© 2026 Juan David Vásquez · Bogotá, Colombia</p>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.ts"></script>
+</body>
+</html>

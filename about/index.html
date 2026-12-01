@@ -26,80 +26,138 @@
 
     <div data-barba="wrapper">
     <main data-barba="container" data-barba-namespace="about" data-i18n-title="about.meta.title" class="about-page">
-        <section class="about-page__intro">
-            <span class="eyebrow" data-i18n="about.intro.eyebrow">Sobre mí</span>
-            <h1 data-i18n="about.intro.title">Hola, soy Juan David Vásquez</h1>
-            <p class="about-page__role" data-i18n="about.intro.role">Senior Full Stack Software Engineer · Cloud &amp; AI Solutions</p>
-            <p class="about-page__lead" data-i18n="about.intro.text">Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.</p>
-            <p class="about-page__location" data-i18n="about.intro.location">Bogotá, Colombia · Remoto</p>
+        <section class="about-hero">
+            <div class="about-hero__text">
+                <span class="eyebrow" data-i18n="about.intro.eyebrow">Sobre mí</span>
+                <h1 data-i18n="about.intro.title">Hola, soy Juan David Vásquez</h1>
+                <p class="about-hero__role" data-i18n="about.intro.role">Senior Full Stack Software Engineer · Cloud &amp; AI Solutions</p>
+                <p class="about-hero__lead" data-i18n="about.intro.text">Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.</p>
+                <p class="about-hero__location" data-i18n="about.intro.location">Bogotá, Colombia · Remoto</p>
+            </div>
+            <figure class="about-hero__portrait">
+                <img src="../assets/img/about/juan.webp" width="720" height="900" alt="Retrato ilustrado de Juan David Vásquez" data-i18n-attr="alt:about.intro.photoAlt">
+            </figure>
+            <ul class="about-hero__stats">
+                <li class="stat">
+                    <span class="stat__value"><span data-count="8">8</span>+</span>
+                    <span class="stat__label" data-i18n="home.about.stats.years">años de experiencia</span>
+                </li>
+                <li class="stat">
+                    <span class="stat__value"><span data-count="20">20</span>+</span>
+                    <span class="stat__label" data-i18n="home.about.stats.projects">proyectos entregados</span>
+                </li>
+                <li class="stat">
+                    <span class="stat__value"><span data-count="50">50</span>+</span>
+                    <span class="stat__label" data-i18n="home.about.stats.countries">países con empresas verificadas</span>
+                </li>
+                <li class="stat">
+                    <span class="stat__value"><span data-count="30">30</span>%</span>
+                    <span class="stat__label" data-i18n="home.about.stats.delivery">menos en tiempos de entrega</span>
+                </li>
+            </ul>
         </section>
 
-        <section class="about-page__section" data-reveal>
+        <section class="manifesto">
+            <span class="eyebrow" data-i18n="about.manifesto.eyebrow">Cómo trabajo</span>
+            <p class="manifesto__text" data-manifesto="about.manifesto.text">El buen software no es el que luce en una demo, sino el que sobrevive a producción: el que escala, se mantiene y resuelve un problema real para quien lo usa.</p>
+        </section>
+
+        <section class="about-page__section">
             <h2 data-i18n="about.skills.title">En qué me especializo</h2>
             <ul class="about-page__skills">
-                <li class="about-page__card">
-                    <h3 data-i18n="about.skills.items.0.title">Full stack con TypeScript</h3>
+                <li class="about-page__card" data-reveal>
+                    <h3><a href="../skills/#backend" data-i18n="about.skills.items.0.title">Full stack con TypeScript</a></h3>
                     <p data-i18n="about.skills.items.0.text">APIs con NestJS y Node.js, e interfaces con Nuxt, Vue, React y Angular.</p>
                 </li>
-                <li class="about-page__card">
-                    <h3 data-i18n="about.skills.items.1.title">Cloud y DevOps</h3>
+                <li class="about-page__card" data-reveal>
+                    <h3><a href="../skills/#cloud" data-i18n="about.skills.items.1.title">Cloud y DevOps</a></h3>
                     <p data-i18n="about.skills.items.1.text">AWS (EC2, RDS, S3, Textract), Docker, NGINX y CI/CD con GitHub Actions.</p>
                 </li>
-                <li class="about-page__card">
-                    <h3 data-i18n="about.skills.items.2.title">IA aplicada</h3>
+                <li class="about-page__card" data-reveal>
+                    <h3><a href="../skills/#ai" data-i18n="about.skills.items.2.title">IA aplicada</a></h3>
                     <p data-i18n="about.skills.items.2.text">Arquitecturas RAG con Gemini, OpenAI API y LangChain para asistentes y automatización.</p>
                 </li>
-                <li class="about-page__card">
-                    <h3 data-i18n="about.skills.items.3.title">Visión por computadora y OCR</h3>
+                <li class="about-page__card" data-reveal>
+                    <h3><a href="../skills/#ai" data-i18n="about.skills.items.3.title">Visión por computadora y OCR</a></h3>
                     <p data-i18n="about.skills.items.3.text">OpenCV y AWS Textract para analizar imágenes y extraer datos de documentos.</p>
                 </li>
             </ul>
             <a href="../skills/" class="button button--ghost about-page__more" data-i18n="about.skills.cta">Ver todas las habilidades</a>
         </section>
 
-        <section class="about-page__section" data-reveal>
-            <h2 data-i18n="about.experience.title">Experiencia</h2>
-            <ol class="about-page__timeline">
-                <li class="about-page__job">
-                    <h3><span data-i18n="about.experience.jobs.0.role">Full Stack Developer</span> · Kubo SAS</h3>
-                    <p class="about-page__period" data-i18n="about.experience.jobs.0.period">Abr 2025 – Actualidad · Híbrido, Bogotá</p>
-                    <ul>
-                        <li data-i18n="about.experience.jobs.0.items.0">API y frontend con NestJS, Nuxt y TypeScript para plataformas de cumplimiento empresarial, agro, elecciones y salud.</li>
-                        <li data-i18n="about.experience.jobs.0.items.1">Plataforma B2B internacional de verificación empresarial: onboarding documental, revisión AML, due diligence por niveles y Trust Score para empresas en más de 50 países.</li>
-                        <li data-i18n="about.experience.jobs.0.items.2">Asistente agrícola con IA: RAG con Gemini File Search y diagnóstico de plagas y enfermedades por imagen.</li>
-                        <li data-i18n="about.experience.jobs.0.items.3">Sistema electoral en tiempo real con mapa SVG interactivo por municipio y OCR con AWS Textract para generar resoluciones PDF.</li>
-                    </ul>
+        <section class="xp">
+            <h2 class="xp__title" data-i18n="about.experience.title">Experiencia</h2>
+            <ol class="xp__stack">
+                <li class="xp__slot">
+                    <article class="xp__card" style="--i: 0">
+                        <span class="xp__index">01 / 04</span>
+                        <span class="xp__years" aria-hidden="true">2025 —</span>
+                        <div class="xp__body">
+                            <h3><span data-i18n="about.experience.jobs.0.role">Full Stack Developer</span> · Kubo SAS</h3>
+                            <p class="about-page__period" data-i18n="about.experience.jobs.0.period">Abr 2025 – Actualidad · Híbrido, Bogotá</p>
+                            <ul>
+                                <li data-i18n="about.experience.jobs.0.items.0">API y frontend con NestJS, Nuxt y TypeScript para plataformas de cumplimiento empresarial, agro, elecciones y salud.</li>
+                                <li data-i18n="about.experience.jobs.0.items.1">Plataforma B2B internacional de verificación empresarial: onboarding documental, revisión AML, due diligence por niveles y Trust Score para empresas en más de 50 países.</li>
+                                <li data-i18n="about.experience.jobs.0.items.2">Asistente agrícola con IA: RAG con Gemini File Search y diagnóstico de plagas y enfermedades por imagen.</li>
+                                <li data-i18n="about.experience.jobs.0.items.3">Sistema electoral en tiempo real con mapa SVG interactivo por municipio y OCR con AWS Textract para generar resoluciones PDF.</li>
+                            </ul>
+                        </div>
+                    </article>
                 </li>
-                <li class="about-page__job">
-                    <h3><span data-i18n="about.experience.jobs.1.role">Full Stack Developer | Líder Técnico</span> · Mentius S.A.S</h3>
-                    <p class="about-page__period" data-i18n="about.experience.jobs.1.period">May 2021 – Oct 2025 · Bogotá</p>
-                    <ul>
-                        <li data-i18n="about.experience.jobs.1.items.0">Liderazgo técnico en soluciones empresariales para aliados de Movistar, Claro y Telefónica.</li>
-                        <li data-i18n="about.experience.jobs.1.items.1">Definición de la arquitectura y de las decisiones técnicas clave en proyectos full stack de principio a fin.</li>
-                        <li data-i18n="about.experience.jobs.1.items.2">Intranets corporativas, CRMs y sistemas de RRHH y control de personal a medida.</li>
-                        <li data-i18n="about.experience.jobs.1.items.3">Metodologías ágiles que redujeron los tiempos de entrega en un 30%.</li>
-                    </ul>
+                <li class="xp__slot">
+                    <article class="xp__card" style="--i: 1">
+                        <span class="xp__index">02 / 04</span>
+                        <span class="xp__years" aria-hidden="true">2021–25</span>
+                        <div class="xp__body">
+                            <h3><span data-i18n="about.experience.jobs.1.role">Full Stack Developer | Líder Técnico</span> · Mentius S.A.S</h3>
+                            <p class="about-page__period" data-i18n="about.experience.jobs.1.period">May 2021 – Oct 2025 · Bogotá</p>
+                            <ul>
+                                <li data-i18n="about.experience.jobs.1.items.0">Liderazgo técnico en soluciones empresariales para aliados de Movistar, Claro y Telefónica.</li>
+                                <li data-i18n="about.experience.jobs.1.items.1">Definición de la arquitectura y de las decisiones técnicas clave en proyectos full stack de principio a fin.</li>
+                                <li data-i18n="about.experience.jobs.1.items.2">Intranets corporativas, CRMs y sistemas de RRHH y control de personal a medida.</li>
+                                <li data-i18n="about.experience.jobs.1.items.3">Metodologías ágiles que redujeron los tiempos de entrega en un 30%.</li>
+                            </ul>
+                        </div>
+                    </article>
                 </li>
-                <li class="about-page__job">
-                    <h3 data-i18n="about.experience.jobs.2.role">Full Stack Developer — Freelance</h3>
-                    <p class="about-page__period" data-i18n="about.experience.jobs.2.period">Ene 2019 – Actualidad · Remoto</p>
-                    <ul>
-                        <li data-i18n="about.experience.jobs.2.items.0">Más de 20 proyectos web entregados: CRMs, intranets, plataformas de automatización y asistentes virtuales.</li>
-                        <li data-i18n="about.experience.jobs.2.items.1">APIs RESTful con Node.js, NestJS y Laravel; CI/CD con GitHub Actions; infraestructura con Docker y NGINX.</li>
-                        <li data-i18n="about.experience.jobs.2.items.2">Integración de OpenAI API y Gemini API para asistentes virtuales y automatización de procesos.</li>
-                        <li data-i18n="about.experience.jobs.2.items.3">Pasarelas de pago (Bold, Avalpay, PayPal) y visión por computadora con OpenCV.</li>
-                    </ul>
+                <li class="xp__slot">
+                    <article class="xp__card" style="--i: 2">
+                        <span class="xp__index">03 / 04</span>
+                        <span class="xp__years" aria-hidden="true">2019 —</span>
+                        <div class="xp__body">
+                            <h3 data-i18n="about.experience.jobs.2.role">Full Stack Developer — Freelance</h3>
+                            <p class="about-page__period" data-i18n="about.experience.jobs.2.period">Ene 2019 – Actualidad · Remoto</p>
+                            <ul>
+                                <li data-i18n="about.experience.jobs.2.items.0">Más de 20 proyectos web entregados: CRMs, intranets, plataformas de automatización y asistentes virtuales.</li>
+                                <li data-i18n="about.experience.jobs.2.items.1">APIs RESTful con Node.js, NestJS y Laravel; CI/CD con GitHub Actions; infraestructura con Docker y NGINX.</li>
+                                <li data-i18n="about.experience.jobs.2.items.2">Integración de OpenAI API y Gemini API para asistentes virtuales y automatización de procesos.</li>
+                                <li data-i18n="about.experience.jobs.2.items.3">Pasarelas de pago (Bold, Avalpay, PayPal) y visión por computadora con OpenCV.</li>
+                            </ul>
+                        </div>
+                    </article>
                 </li>
-                <li class="about-page__job">
-                    <h3><span data-i18n="about.experience.jobs.3.role">Contratista</span> · Azuero Editores Ltda.</h3>
-                    <p class="about-page__period" data-i18n="about.experience.jobs.3.period">Ene 2017 – Ene 2020</p>
+                <li class="xp__slot">
+                    <article class="xp__card" style="--i: 3">
+                        <span class="xp__index">04 / 04</span>
+                        <span class="xp__years" aria-hidden="true">2017–20</span>
+                        <div class="xp__body">
+                            <h3><span data-i18n="about.experience.jobs.3.role">Contratista</span> · Azuero Editores Ltda.</h3>
+                            <p class="about-page__period" data-i18n="about.experience.jobs.3.period">Ene 2017 – Ene 2020</p>
+                        </div>
+                    </article>
                 </li>
             </ol>
         </section>
 
-        <section class="about-page__section about-page__beyond" data-reveal>
-            <h2 data-i18n="about.beyond.title">Más allá del código</h2>
-            <p data-i18n="about.beyond.text">Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio.</p>
+        <section class="about-page__section beyond" data-reveal>
+            <div class="beyond__text">
+                <h2 data-i18n="about.beyond.title">Más allá del código</h2>
+                <p data-i18n="about.beyond.text">Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio.</p>
+                <a href="../projects/onelessonperday/" class="button button--ghost" data-i18n="about.beyond.cta">Ver el proyecto</a>
+            </div>
+            <a href="../projects/onelessonperday/" class="beyond__media" tabindex="-1" aria-hidden="true">
+                <img src="../assets/img/projects/onelessonperday/banner.png" alt="" loading="lazy" decoding="async">
+            </a>
         </section>
 
         <section class="about-page__section about-page__columns" data-reveal>

@@ -77,7 +77,7 @@
   // Hidden until GSAP animates them in, to avoid a flash before the JS loads. The .js class is
   // dropped by the inline script in index.html if the app never boots, so the scene still shows.
   :root.js &__item,
-  :root.js &__tech,
+  :root.js &__glow,
   :root.js &__heading,
   :root.js &__tagline,
   :root.js &__actions {
@@ -88,7 +88,7 @@
     position: absolute;
     height: auto;
 
-    &--monitor { left: 80%; top: 26%; width: 22%; z-index: 1; }
+    &--monitor { left: 74%; top: 31%; width: 24%; z-index: 1; }
     &--matera  { left: 57%; top: 38%; width: 16%; z-index: 2; }
     &--laptop  { left: 66%; top: 45%; width: 30%; z-index: 3; }
     &--teclado { left: 91%; top: 66%; width: 14%; z-index: 3; }
@@ -97,43 +97,41 @@
     &--lapiz   { left: 58%; top: 73%; width: 9%;  z-index: 5; }
   }
 
-  // Kept between the title and the hanging plant of the background so no scene item covers it.
-  &__stack {
+  // Screen light that switches on as the monitor and laptop land; blended over the scene.
+  &__glow {
     position: absolute;
-    left: 32%;
-    top: clamp(84px, 11%, 140px);
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: $space-md;
-    width: 32%;
+    z-index: 8;
+    width: 34%;
+    aspect-ratio: 1.4;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(80, 130, 255, 0.45), rgba(80, 130, 255, 0.12) 55%, transparent);
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+    &--monitor { left: 86%; top: 47%; }
+    &--laptop  { left: 79%; top: 57%; width: 26%; }
   }
 
-  &__tech {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: $space-xs;
-    color: $text-secondary;
-    font-size: clamp(0.6rem, 0.8vw, $fs-sm);
+  // The room starts with the lights off; the scroll timeline fades this out as the desk is set.
+  // Only dark while JS runs it, so a page whose app never boots shows the lit scene.
+  &__dim {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    background: radial-gradient(ellipse at 30% 50%, rgba(4, 6, 16, 0.55), rgba(4, 6, 16, 0.86));
+    opacity: 0;
+    pointer-events: none;
 
-    svg {
-      width: clamp(18px, 2.2vw, 32px);
-      height: auto;
-      fill: currentColor;
+    :root.js & {
+      opacity: 1;
     }
-  }
-
-  &__aws {
-    font-family: $font-body;
-    font-weight: $fw-bold;
-    font-size: clamp(14px, 1.6vw, 24px);
-    line-height: clamp(18px, 2.2vw, 32px);
   }
 
   // In portrait the scene keeps its landscape composition: a 16:9 box wide enough that its
   // right half (where every item lives, 50%–105%) fills the screen, anchored to the desk.
   @media (orientation: portrait) {
-    // Pitch at the top, stack under it, desk at the bottom: three bands that never overlap.
+    // Pitch at the top, desk at the bottom: two bands that never overlap.
     &__content {
       align-items: flex-start;
       justify-content: flex-start;
@@ -168,41 +166,6 @@
       inset: auto auto 6svh -90vw;
       width: 180vw;
       aspect-ratio: 16 / 9;
-    }
-
-    // Percentages are of the 180vw scene: a 90vw-wide grid whose bottom edge sits just above the
-    // monitor (which starts at 26% of the scene), so it fills the gap between the pitch and the desk.
-    &__stack {
-      left: 52.5%;
-      top: auto;
-      bottom: 78%;
-      width: 50%;
-    }
-
-    // Icons only, two rows: the labels stay for screen readers but the band gets ~100px shorter.
-    &__stack {
-      grid-template-columns: repeat(8, 1fr);
-      gap: $space-md $space-sm;
-    }
-
-    &__tech {
-      svg {
-        width: 22px;
-      }
-
-      > span:last-child {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-    }
-
-    &__aws {
-      font-size: 13px;
-      line-height: 22px;
     }
   }
 }

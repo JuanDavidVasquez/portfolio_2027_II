@@ -3,8 +3,11 @@
 .project-page {
   @include container;
   padding-block: $space-2xl;
+  counter-reset: section;
 
   &__intro {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -17,6 +20,26 @@
     > * {
       visibility: hidden;
     }
+  }
+
+  // Cover monogram repeated huge behind the intro (injected by views/project.ts).
+  &__ghost {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+    color: transparent;
+    font-family: $font-mono;
+    font-size: clamp(6rem, 22vw, 18rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    -webkit-text-stroke: 1px rgba($text-primary, 0.09);
+    background: linear-gradient(180deg, rgba($text-accent, 0.16), transparent 75%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    pointer-events: none;
+    user-select: none;
   }
 
   &__back {
@@ -64,53 +87,187 @@
     border-radius: $radius-lg;
   }
 
+  // Case-study sections, after the Orvante reference: hairlines, a sticky numbered label on the left,
+  // generous air, one display moment per section (web-builder/examples/orvante-agency.md).
   &__section {
+    position: relative;
     display: grid;
-    gap: $space-md;
+    gap: $space-md $space-lg;
     padding-block: $space-xl;
     border-top: $border;
+    counter-increment: section;
+
+    // Hairline that draws across when the section enters (views/project.ts animates scaleX).
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, $text-accent, rgba($text-accent, 0) 60%);
+      transform: scaleX(var(--line, 1));
+      transform-origin: left;
+    }
 
     h2 {
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+      align-self: start;
       font-size: $fs-xl;
+      line-height: $lh-tight;
+      letter-spacing: -0.02em;
+
+      &::before {
+        content: counter(section, decimal-leading-zero) ' / ' var(--section-total, '04');
+        color: $text-accent;
+        font-family: $font-mono;
+        font-size: $fs-xs;
+        font-weight: $fw-regular;
+        letter-spacing: 0.14em;
+      }
     }
 
     p {
-      max-width: 70ch;
+      max-width: 62ch;
+      color: $text-secondary;
       line-height: $lh-loose;
     }
 
     @include respond(md) {
-      grid-template-columns: 1fr 2fr;
-      gap: $space-lg;
-    }
-  }
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      padding-block: $space-2xl;
 
-  &__highlights {
-    display: flex;
-    flex-direction: column;
-    gap: $space-sm;
-    color: $text-secondary;
-
-    li {
-      position: relative;
-      padding-left: $space-lg;
-      line-height: $lh-loose;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0.8em;
-        left: 0;
-        width: $space-md;
-        height: 1px;
-        background: $text-accent;
+      h2 {
+        position: sticky;
+        top: 7rem;
       }
     }
   }
 
-  & &__result {
+  // "El reto": manifesto statement, words fill grey → white while scrolling.
+  &__cover + &__section p {
     color: $text-primary;
-    font-size: $fs-lg;
+    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    font-weight: $fw-light;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  // "Lo más destacado": sticky cards that stack and shrink (scroll.md #5).
+  &__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    counter-reset: highlight;
+
+    li {
+      position: relative;
+      display: grid;
+      gap: $space-lg;
+      min-height: 11rem;
+      padding: $space-lg;
+      overflow: hidden;
+      border: $border;
+      border-radius: $radius-lg * 1.5;
+      background:
+        radial-gradient(90% 120% at 100% 0%, rgba($text-accent, 0.1), transparent 60%),
+        $bg-secondary;
+      color: $text-primary;
+      font-size: $fs-lg;
+      line-height: $lh-base;
+      transform-origin: top center;
+      counter-increment: highlight;
+      transition: border-color $duration-base $ease-out;
+
+      &::before {
+        content: counter(highlight, decimal-leading-zero);
+        color: $text-accent;
+        font-family: $font-mono;
+        font-size: $fs-xs;
+        letter-spacing: 0.14em;
+      }
+
+      // Giant ghost index in the corner.
+      &::after {
+        content: counter(highlight);
+        position: absolute;
+        right: $space-md;
+        bottom: -0.25em;
+        color: transparent;
+        font-family: $font-heading;
+        font-size: 9rem;
+        line-height: 1;
+        -webkit-text-stroke: 1px rgba($text-primary, 0.08);
+        pointer-events: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: rgba($text-accent, 0.5);
+        }
+      }
+    }
+
+    @include respond(md) {
+      li {
+        position: sticky;
+        top: calc(7rem + var(--i, 0) * 1.25rem);
+      }
+    }
+  }
+
+  // "Resultado": closing panel over the project's own media (cloned from the cover by views/project.ts).
+  &__result-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: 22rem;
+    padding: $space-lg;
+    overflow: hidden;
+    border: $border;
+    border-radius: $radius-lg * 1.5;
+    background: $bg-secondary;
+
+    > video,
+    > img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba($bg-primary, 0.1) 0%, rgba($bg-primary, 0.92) 85%);
+    }
+
+    @include respond(md) {
+      min-height: 28rem;
+      padding: $space-xl $space-lg $space-lg;
+    }
+  }
+
+  & &__result {
+    max-width: 24ch;
+    color: $text-primary;
+    font-family: $font-heading;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  // Words split by views/project.ts; inline-block so blur/translate tweens apply per word.
+  .word {
+    display: inline-block;
   }
 
   &__footer {
@@ -137,8 +294,15 @@
     transition: color $duration-fast $ease-out;
 
     &::after {
-      content: ' →';
+      content: '→';
+      display: inline-block;
+      margin-left: 0.3em;
+      transition: transform $duration-base $ease-out;
     }
+  }
+
+  &__next:hover &__next-title::after {
+    transform: translateX(0.3em) rotate(-45deg);
   }
 
   &__next:hover &__next-title {

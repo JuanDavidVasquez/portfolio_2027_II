@@ -1,0 +1,69 @@
+@use '../abstracts' as *;
+
+// Stack marquee right under the hero: the tools stay visible without competing with the name.
+.tech-strip {
+  position: relative;
+  overflow: hidden;
+  padding-block: $space-lg;
+  border-block: $border;
+  // Edges fade out so items slide in and out instead of being cut by the viewport.
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+
+  &__track {
+    display: flex;
+    gap: $space-xl;
+    width: max-content;
+    padding-left: $space-xl;
+    animation: tech-strip 40s linear infinite;
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    color: $text-secondary;
+    font-size: $fs-sm;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $text-primary;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+  }
+
+  &__short {
+    font-weight: $fw-bold;
+    font-size: $fs-base;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      padding-inline: $space-lg;
+      gap: $space-md $space-lg;
+      animation: none;
+    }
+
+    &__item[aria-hidden='true'] {
+      display: none;
+    }
+  }
+}
+
+@keyframes tech-strip {
+  to {
+    transform: translateX(-50%);
+  }
+}

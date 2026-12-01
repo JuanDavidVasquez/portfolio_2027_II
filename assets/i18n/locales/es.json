@@ -16,7 +16,7 @@
       "title": "Juan Vasquez · Software Engineer"
     },
     "hero": {
-      "role": "Software Engineer",
+      "role": "Senior Full Stack Engineer",
       "stack": "Tecnologías",
       "tagline": "Diseño y despliego APIs, frontends y sistemas de IA que llegan a producción.",
       "cta": "Ver proyectos"
@@ -48,7 +48,12 @@
       "title": "Hola, soy Juan David Vásquez",
       "role": "Senior Full Stack Software Engineer · Cloud & AI Solutions",
       "text": "Llevo más de 8 años diseñando y desplegando aplicaciones web escalables, desde la API hasta el frontend en producción. He liderado técnicamente soluciones empresariales para aliados de Movistar, Claro y Telefónica, y hoy desarrollo plataformas de cumplimiento empresarial (AML y due diligence) y de IA aplicada.",
-      "location": "Bogotá, Colombia · Remoto"
+      "location": "Bogotá, Colombia · Remoto",
+      "photoAlt": "Retrato ilustrado de Juan David Vásquez"
+    },
+    "manifesto": {
+      "eyebrow": "Cómo trabajo",
+      "text": "El buen software no es el que luce en una demo, sino el que *sobrevive a producción*: el que escala, se mantiene y *resuelve un problema real* para quien lo usa."
     },
     "skills": {
       "title": "En qué me especializo",
@@ -114,7 +119,8 @@
     },
     "beyond": {
       "title": "Más allá del código",
-      "text": "Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio."
+      "text": "Soy cofundador y único desarrollador de OneLessonPerDay, una plataforma de impacto social que conecta refugios de animales con adoptantes. Centraliza la gestión de los refugios: el proceso de adopción, las citas veterinarias, las alertas de desparasitación y un mapa interactivo de Colombia por departamento y municipio.",
+      "cta": "Ver el proyecto"
     },
     "education": {
       "title": "Formación",
@@ -232,6 +238,99 @@
           "Mapa interactivo de Colombia por departamento y municipio."
         ],
         "result": "Los refugios trabajan desde un solo lugar y los adoptantes encuentran animales cerca de ellos."
+      },
+      "hospital-audit": {
+        "pageTitle": "Plataforma de auditoría de cuentas médicas · Juan Vasquez",
+        "type": "Salud · Auditoría médica",
+        "title": "Plataforma de auditoría de cuentas médicas",
+        "tagline": "Auditores verifican que lo cobrado por cada hospital al paciente sea correcto antes de que la aseguradora apruebe el pago.",
+        "role": "Full Stack Developer",
+        "company": "Cliente bajo NDA",
+        "year": "2024",
+        "context": "La entidad que paga los servicios de salud necesitaba validar miles de cobros de distintos centros médicos, repartir el trabajo entre auditores y evitar que una sola persona controlara todo el proceso de un registro.",
+        "solution": "Construí una API en Node.js que carga los registros desde un Excel a MySQL y entrega a cada auditor solo lo que tiene asignado, una app en Nuxt para auditar en hasta 4 instancias y un backoffice para el administrador que gestiona asignaciones y reportería.",
+        "highlights": [
+          "Carga masiva de registros desde Excel a la base de datos.",
+          "Flujo de hasta 4 instancias; cualquiera puede cerrar el caso aprobando el cobro.",
+          "Control antifraude: un auditor solo puede participar en 1 de las 4 instancias de un registro.",
+          "Auditores reasignables por centro médico y por instancia desde el backoffice.",
+          "Reportería por centro médico y por auditor."
+        ],
+        "result": "La aseguradora decide si un cobro pasa o no con trazabilidad completa y sin concentrar el control en una sola persona."
+      },
+      "party-network": {
+        "pageTitle": "Gestión de procesos electorales para partidos · Juan Vasquez",
+        "type": "Política · Organización",
+        "title": "Gestión de procesos electorales para partidos",
+        "tagline": "Grupos, eventos, reuniones, chat e insignias para coordinar a los líderes de un partido según su árbol de permisos.",
+        "role": "Full Stack Developer",
+        "company": "Cliente bajo NDA",
+        "year": "2025",
+        "context": "Un partido político necesitaba organizar a su estructura de líderes durante el proceso electoral: formar grupos, convocar eventos y reuniones y comunicarse respetando la jerarquía de cada nivel.",
+        "solution": "Desarrollé una plataforma con NestJS y Nuxt sobre MySQL con un árbol de permisos jerárquico, y WebSockets para chat y notificaciones en tiempo real entre líderes.",
+        "highlights": [
+          "Árbol de permisos jerárquico que define quién ve y gestiona a quién.",
+          "Creación de grupos, eventos y gestión de reuniones.",
+          "Chat en tiempo real entre líderes con WebSockets.",
+          "Creación y asignación de insignias para reconocer a los miembros."
+        ],
+        "result": "La estructura del partido se coordina desde un solo lugar y cada líder trabaja solo con su equipo."
+      },
+      "intranet": {
+        "pageTitle": "Intranet corporativa · Juan Vasquez",
+        "type": "Empresarial · Recursos humanos",
+        "title": "Intranet corporativa",
+        "tagline": "Recursos humanos, contratación, control de horario y feedback para dar seguimiento al desempeño del personal.",
+        "role": "Full Stack Developer",
+        "company": "Cliente bajo NDA",
+        "year": "2023",
+        "context": "La empresa gestionaba contratación, horarios y desempeño del personal en herramientas separadas, sin una visión clara de quién estaba en riesgo de retirarse o acumulaba fallas.",
+        "solution": "Construí una intranet con backend en Laravel y Node.js, API GraphQL, frontend en React y sockets para tiempo real, combinando MySQL para datos transaccionales y MongoDB para registros de actividad y feedback.",
+        "highlights": [
+          "Módulos de recursos humanos y contratación con reportería.",
+          "Seguimiento de horario: el personal marca sus actividades.",
+          "Feedback positivo y negativo y casos de éxito por persona.",
+          "Indicadores para anticipar retiros o decidir desvinculaciones según el historial.",
+          "Notificaciones en tiempo real con sockets."
+        ],
+        "result": "RR. HH. toma decisiones sobre el personal con datos de comportamiento y desempeño, no solo con percepciones."
+      },
+      "cafeteria-system": {
+        "pageTitle": "Sistema de cafetería · Juan Vasquez",
+        "type": "Retail · Tiempo real",
+        "title": "Sistema de cafetería",
+        "tagline": "Inventario, recetas, menú digital y pagos con Stripe, con pedidos en tiempo real para caja, cocina y cliente.",
+        "role": "Full Stack Developer",
+        "company": "Freelance",
+        "year": "2023",
+        "context": "La cafetería tomaba pedidos a mano, perdía el control del inventario y los clientes no sabían en qué estado estaba su pedido.",
+        "solution": "Desarrollé una aplicación con Node.js, React y MongoDB: menú digital, cobro con Stripe y sockets que sincronizan cada pedido entre caja, cocina y el cliente.",
+        "highlights": [
+          "Inventario que se descuenta según las recetas de cada producto.",
+          "Menú digital para pedir desde el celular.",
+          "Pagos con Stripe.",
+          "Pedidos en tiempo real en caja, cocina y para cada cliente."
+        ],
+        "result": "Menos errores en los pedidos, inventario al día y clientes que siguen su pedido en vivo."
+      },
+      "portfolio": {
+        "pageTitle": "Este portafolio · Juan Vasquez",
+        "type": "Proyecto propio · Frontend",
+        "title": "Este portafolio",
+        "tagline": "Sitio estático multipágina con Vite y TypeScript sin framework, transiciones con GSAP y Barba.js, y bilingüe ES/EN.",
+        "role": "Diseño y desarrollo",
+        "company": "Proyecto propio",
+        "year": "2026",
+        "context": "Quería un portafolio rápido, accesible y con buen SEO que mostrara mi trabajo con animaciones cuidadas, sin depender de un framework pesado.",
+        "solution": "Lo construí con HTML, SCSS y TypeScript sobre Vite (Rolldown), GSAP para animaciones, Barba.js para transiciones entre páginas sin recarga y un sistema propio de i18n. Un plugin de Vite genera metadatos SEO, Open Graph, sitemap y robots.txt, y se publica en GitHub Pages.",
+        "highlights": [
+          "Vanilla TypeScript y SCSS, sin framework de UI.",
+          "Transiciones entre páginas con Barba.js y animaciones con GSAP.",
+          "Bilingüe ES/EN con i18n propio basado en atributos data-i18n.",
+          "Plugin de Vite para SEO: meta tags, Open Graph, JSON-LD, sitemap y robots.txt.",
+          "Íconos con simple-icons y despliegue estático en GitHub Pages."
+        ],
+        "result": "Un sitio ligero y rápido, fácil de mantener y que se indexa bien en buscadores."
       }
     },
     "showcase": {
@@ -251,7 +350,7 @@
     "intro": {
       "eyebrow": "Habilidades",
       "title": "Mi stack técnico",
-      "text": "Las tecnologías con las que diseño, construyo y despliego productos, y los proyectos donde las he usado en producción."
+      "text": "Las tecnologías con las que diseño, construyo y despliego productos, cada una con los proyectos donde la he usado."
     },
     "categories": {
       "languages": "Lenguajes",
@@ -264,7 +363,8 @@
     },
     "items": {
       "rest": "APIs REST",
-      "vision": "Visión por computadora"
+      "vision": "Visión por computadora",
+      "payments": "Pasarelas de pago"
     },
     "usedIn": "Proyectos donde la usé",
     "projects": {
@@ -274,11 +374,19 @@
       "onelessonperday": "OneLessonPerDay",
       "onelessonperday-v1": "OneLessonPerDay v1",
       "onelessonperday-v2": "OneLessonPerDay v2",
+      "hospital-audit": "Auditoría de cuentas médicas",
+      "party-network": "Gestión de partidos políticos",
       "crms": "CRMs de gestión interna",
       "cafeteria-system": "Sistema de cafetería",
       "cafeteria-lite": "Mini cafetería",
       "intranet": "Intranet corporativa",
-      "portfolio": "Este portafolio"
+      "portfolio": "Este portafolio",
+      "freelance": "Proyectos freelance"
+    },
+    "stats": {
+      "techs": "tecnologías en uso",
+      "projects": "proyectos entregados",
+      "years": "años de experiencia"
     }
   },
   "notFound": {
