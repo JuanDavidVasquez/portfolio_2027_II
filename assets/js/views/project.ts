@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reveal } from '../reveal';
+import { initArchitecture } from '../architecture';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -74,6 +75,9 @@ export function initProject(container: HTMLElement) {
   }
 
   const ctx: gsap.Context = gsap.context(() => {
+    // Animated architecture diagram (built inside the context so its ScrollTrigger is reverted with the page).
+    initArchitecture(container, motion);
+
     // Blur-rise entrance.
     gsap.from(container.querySelectorAll('.project-page__intro > :not(.project-page__ghost)'), {
       y: 28,
